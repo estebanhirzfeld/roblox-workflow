@@ -1,0 +1,43 @@
+# roblox-workflow
+
+Gentle Shell workflow for building Roblox games: the `roblox-gentle-pipeline` skill, the five `roblox-*` agents, the game bootstrap command and the model-profile notes.
+
+Each game is its own repo, created from the [roblox-starter](https://github.com/estebanhirzfeld/roblox-starter) template. This repo holds only the workflow, not game code.
+
+## Install or update
+
+```sh
+sh tools/install-global.sh
+```
+
+It runs `tools/check-global.sh` first, backs up the installed copies, then installs:
+
+- `global/skills/roblox-gentle-pipeline/SKILL.md` to `~/.agents/skills/roblox-gentle-pipeline/`
+- `global/agents/roblox-*.md` to `~/.gentle-shell/agent/agents/`
+- `tools/new-game.sh` to `~/.local/bin/roblox-new-game`
+
+Edit the files here, never the installed copies, then re-run the installer.
+
+## Start a game
+
+In Gentle Shell with the `roblox` profile, say you want to make a Roblox game. The skill asks whether to create a new game from the starter template, asks for the name and the visibility, and runs:
+
+```sh
+roblox-new-game my-game            # private by default
+roblox-new-game my-game --public
+roblox-new-game my-game --dry-run  # show what would happen
+```
+
+Then open Gentle Shell in `~/Desktop/my-game` and continue from stage 0.
+
+## Contents
+
+| Path | What |
+|---|---|
+| `global/skills/roblox-gentle-pipeline/SKILL.md` | Stages 0-14, roles, gates 1-8, cross-cutting rules |
+| `global/agents/roblox-*.md` | art director, asset artist, builder, critic, guardian |
+| `tools/check-global.sh` | Fails on game-specific content or pinned models |
+| `tools/install-global.sh` | Installs the skill, the agents and `roblox-new-game` |
+| `tools/new-game.sh` | Creates a game repo from the starter template and clones it |
+| `docs/profile-roblox.md` | Paste-ready `roblox` profile and fallbacks (the config file is human-controlled) |
+| `odd/tasks/` | Specs and evidence for each workflow version |
