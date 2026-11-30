@@ -59,7 +59,7 @@ Every stage lists Owner, `studio_owner`, Do, Done when. Work in slices; re-enter
 ### 4. Guarded modules
 - **Owner**: `roblox-guardian` (`write`). **studio_owner**: operator (sync only).
 - **Do**: data, purchases, currency, `Remotes` register API + validation layer with Lune tests.
-- **Done when**: `bash tools/check.sh` and `lune run tests` pass, and guardian `sign` returned for every guarded module, including ones written by anyone else.
+- **Done when**: `bash tools/check.sh` and `lune run tests` pass and the guardian wrote or reviewed every guarded module. Any guarded module written by someone else stays UNSIGNED. The signature itself is stage 5/12 (`sign` needs a fresh green stage-10 run), so stage 4 never waits for it.
 
 ### 5. Build batch
 - **Owner**: builders / pinned writer. **studio_owner**: none (operator verifies).
@@ -135,7 +135,7 @@ Per camera a timed sequence (t=2, 10, 30 s) or short video; one still hides burn
 | # | Gate | Pass |
 |---|---|---|
 | 1 | Console | no errors, no repeating warnings |
-| 2 | Loop | contracts' Session Scenario passes driven by real player input, hostile movement cases included |
+| 2 | Loop | contracts' Session Scenario passes driven by real player input, hostile movement cases included. Until a deterministic real-input driver exists (see `odd/tasks/playtest-bot.md`: the Rehearse driver does not pass yet) the human plays the scenario and reports; a scripted run counts only as `assumed` unless a focus probe proved the input arrived |
 | 3 | Performance | desktop-Studio proxy: p95 <= 20 ms, worst <= 33.3 ms |
 | 4 | Phone | HUD readable, clear of jump button/top bar, touch targets usable, 2 aspect ratios |
 | 5 | Visual bar | landmark visible, singleton lighting, matches style.json, no burn-out/blank frames, scale right |
@@ -160,7 +160,7 @@ Each is pass | fail | unverified; **an unverified gate blocks pass**. The perf f
 After 2 fix passes per gate type, stop and ask the human: ship, continue (name the next pass), or cut.
 
 ### Blender headless (controlled props)
-For props that need an exact size, a triangle budget or UVs, generate them with `templates/blender/make_prop.py` (`/Applications/Blender.app/Contents/MacOS/Blender -b --python make_prop.py -- --name X --size X Y Z --max-tris N --out dir`; 1 Blender unit = 1 stud, size in Roblox axes, base-centre pivot). It exits 1 when the budget or size is violated and writes `<name>.report.json`; `verify_fbx.py` re-imports the FBX and measures the file on disk. `generate_mesh` stays a shape donor only. Upload/import and the Roblox import scale are human steps: before the first prop of a game, import `--calibrate` (a 10x10x10 cube), measure it in Studio and record the scale in the manifest; until then `import_scale_verified_in_studio` is false and sizes are `assumed`. Record every accepted prop in `assets/manifest.json` with its report.
+For props that need an exact size, a triangle budget or UVs, generate them with `templates/blender/make_prop.py` (`/Applications/Blender.app/Contents/MacOS/Blender -b --python make_prop.py -- --name X --size X Y Z --max-tris N --out dir`; 1 Blender unit = 1 stud, size in Roblox axes, base-centre pivot). It exits 1 and writes NO FBX when the budget or size is violated (the report is always written); UVs are the primitive's default only and the manifest entry is written by the operator from the report; `verify_fbx.py <fbx> <report.json>` re-imports the FBX and compares triangle count and bounding box with the report (exit 1 on mismatch). It cannot prove axis or unit metadata (Blender's importer undoes them): only the Studio calibration measurement does. `generate_mesh` stays a shape donor only. Upload/import and the Roblox import scale are human steps: before the first prop of a game, import `--calibrate` (a 10x10x10 cube), measure it in Studio and record the scale in the manifest; until then `import_scale_verified_in_studio` is false and sizes are `assumed`. Record every accepted prop in `assets/manifest.json` with its report.
 
 ### Audio and store assets
 Prefer Roblox-owned or licensed. Record creator + id in the manifest. Human listens once before the slice passes. Store assets go through guardian `policy` before use.
@@ -189,6 +189,9 @@ One writer per repo at a time: the orchestrator or the one worker it launched on
 
 ### Design lenses
 `references/design-lenses.md` (MDA, core loop and decisions, game feel, difficulty and flow, first minute, session arc, pain points and fair friction, social). The critic cites a lens per finding; the operator uses it before the human's fun verdict at stages 3 and 12 and when designing economy or purchases (lens 7 red lines apply, guardian `policy` enforces them).
+
+### Pieces (reusable verified systems)
+`docs/piece-contract.md` in the roblox-workflow repo defines a piece and its verification bar; pieces live in the starter under `pieces/` and are checked with `sh tools/check-piece.sh <name>`. A piece counts as verified only when its `VERIFIED.md` says so (guarded pieces need guardian `sign` and a Studio run); today none meets that bar.
 
 ### Stage-to-agent quick map
 - Modes: art director `bible` (2), `target` (7), `critique` (after 8/10), `assets` (14); guardian `write` (4), `sign` (5, 12; needs a fresh green stage-10 test run), `policy` (6 for store/audio assets, 13).

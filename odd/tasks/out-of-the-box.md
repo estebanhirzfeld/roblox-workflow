@@ -7,13 +7,13 @@ S1 Monetization + economy: "mercado y marketing tiene que ver mas tambien en com
 - Deliver a skill `roblox-economy-monetization`: sources/sinks templates, reward loops, friction points, purchase placements in the loop, reference price tiers.
 - Fair-design line (agent proposal, to be confirmed by the human): sell time, convenience and cosmetics; free path always playable; no blocked progress, no fake urgency, no paid random items without disclosed odds (guardian `policy` reviews).
 - Deterministic economy simulation (Lune, no physics, no Studio): "how many minutes until a free player reaches upgrade N" as a test with exact numbers.
-- Keep if: the simulation catches a real balance defect in the trial tycoon (a dead end, an unreachable upgrade, runaway inflation) AND guardian `policy` returns `clear`.
+- Keep if (measurable): in the trial tycoon the sim flags at least one real pacing defect that the human confirms in a playtest, OR the playtested time to the first three upgrades is within 25% of the sim's numbers; AND guardian `policy` returns `clear`. Discard if the playtest contradicts the sim by more than 50%.
 S2 Game-design lenses: knowledge for the critic and the fun verdict (MDA, game feel, difficulty curves, first-minute and session arc). Not a new skill: a reference file the critic reads.
-- Keep if: the critic's verdict on the trial game cites at least one lens-based finding the human agrees with.
+- Keep if (measurable): the human marks at least one lens-based finding as 'I would not have noticed this' (the lens requirement alone does not count: the critic must cite a lens in every finding). Discard otherwise.
 S3 Blender headless: scripts `blender -b --python` (bpy) producing meshes at exact stud scale with a triangle budget, UVs, FBX export and an `assets/manifest.json` entry. Blender.app exists at /Applications/Blender.app.
-- Keep if: one prop is generated, imported to Studio at the right scale (measured, not eyeballed) and under budget, in under 10 minutes of operator time; discard if the import loses scale/MeshId the way `generate_mesh` did.
+- Keep if: one prop is generated, imported to Studio and its measured size (Part.Size or bounding box via execute_luau) is within 2% of the report's size, in under 10 minutes of operator time; discard if the import changes scale or loses MeshId the way `generate_mesh` did. Scripts today produce exact size, triangle budget and report; UVs are the primitive's defaults and the manifest entry is manual.
 S4 Verified systems library (the Metain-like part): pieces (coin collector, shop, data save, rounds, checkpoints, tycoon droppers) each guardian-signed with a Rehearse or Lune spec, assembled and configured from a prompt.
-- Keep if: the trial tycoon assembles >= 2 library pieces in less operator time than writing them, with every piece's spec passing.
+- Keep if (measurable): before assembling, the operator writes down an estimate in minutes of writing each piece from scratch; the trial assembles >= 2 pieces in less than half those estimates, and every piece's tests pass in the game. Today zero pieces meet the verification bar.
 S5 Determinism rule for any bot or test: "siempre y cuando sea determinista, si tiene que ir sacando screnshots controlado por un agente, no sirve, para eso que lo haga un humano". No screenshot loops or model decisions inside a run; screenshots/fun/look verdicts are human.
 S6 Trial: "hacer una prueba para ver que se queda y que se descarta": a real tycoon (data, purchases, rejoin) exercising S1-S4 and the paused bot.
 

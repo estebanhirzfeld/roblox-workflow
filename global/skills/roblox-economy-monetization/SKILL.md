@@ -5,7 +5,7 @@ description: Trigger: designing a Roblox game economy, progression curve, reward
 
 # Roblox economy and monetization (design first, simulate before building)
 
-Pairs with `roblox-gentle-pipeline` (stages 1, 4, 12, 13), `references/design-lenses.md` lens 7, and the guardian `policy` mode. The human decides what is sold and its price; this skill proposes and tests.
+Pairs with `roblox-gentle-pipeline` (stages 1, 4, 12, 13), `~/.agents/skills/roblox-gentle-pipeline/references/design-lenses.md` lens 7, and the guardian `policy` mode. The human decides what is sold and its price; this skill proposes and tests.
 
 ## Principle
 Revenue comes from players who enjoy the loop and want it to be smoother, faster or more expressive. Sell **time, convenience and expression**. Never sell the only way forward. Roblox players downvote strategies they dislike, and Roblox itself warns against several patterns below.

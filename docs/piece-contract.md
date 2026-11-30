@@ -1,4 +1,6 @@
-# Verified piece contract (systems library)
+# Piece contract (systems library)
+
+**Status (2026-11-30): zero pieces meet the verification bar below.** The pilot (`checkpoints`, in roblox-starter) passes `check-piece.sh` but is unsigned by the guardian and was not run in Studio. A piece is verified only when its own `VERIFIED.md` says so.
 
 A **piece** is a reusable game system that has been built, tested and (when guarded) signed once, then copied into games and configured. The goal: a prompt assembles and configures proven pieces instead of generating them again. A piece that is not verified is not a piece.
 
@@ -32,7 +34,7 @@ pieces/<piece-name>/
 
 ## Assembly (what the operator does from a prompt)
 1. Match the request to pieces (read each `PIECE.md`); list what is missing and must be written (and later extracted).
-2. Copy pieces into the game, fill `config.json` from `docs/contracts.md` and `art/style.json`, wire remotes through `Remotes`.
+2. Copy pieces into the game, set the values in each piece's config module (`src/shared/<Piece>Config.luau`) from `docs/contracts.md` and `art/style.json`, wire remotes through `Remotes`.
 3. Re-run the pieces' tests inside the game; any guarded piece that was edited is unsigned until `sign`.
 4. Record each piece and its commit in the game's `docs/contracts.md`.
 
