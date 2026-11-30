@@ -10,6 +10,8 @@ mkdir -p "$BAK" "$SKILL_DIR"
 cp "$SKILL_DIR/SKILL.md" "$BAK/pipeline-SKILL.md" 2>/dev/null || true
 cp "$AGENT_DIR"/roblox-*.md "$BAK/" 2>/dev/null || true
 cp global/skills/roblox-gentle-pipeline/SKILL.md "$SKILL_DIR/SKILL.md"
+rm -rf "$SKILL_DIR/references"
+cp -R global/skills/roblox-gentle-pipeline/references "$SKILL_DIR/references"
 cp global/agents/roblox-*.md "$AGENT_DIR/"
 mkdir -p "$HOME/.local/bin"
 cp tools/new-game.sh "$HOME/.local/bin/roblox-new-game"

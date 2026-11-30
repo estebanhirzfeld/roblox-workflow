@@ -184,6 +184,9 @@ One writer per repo at a time: the orchestrator or the one worker it launched on
 - Keep contracts the single source of truth: change them first, then code. Specific game facts live in the game repo, never in this skill or the agents.
 - Decide with evidence on disk (artifacts, captures, test output), not worker prose.
 
+### Design lenses
+`references/design-lenses.md` (MDA, core loop and decisions, game feel, difficulty and flow, first minute, session arc, pain points and fair friction, social). The critic cites a lens per finding; the operator uses it before the human's fun verdict at stages 3 and 12 and when designing economy or purchases (lens 7 red lines apply, guardian `policy` enforces them).
+
 ### Stage-to-agent quick map
 - Modes: art director `bible` (2), `target` (7), `critique` (after 8/10), `assets` (14); guardian `write` (4), `sign` (5, 12; needs a fresh green stage-10 test run), `policy` (6 for store/audio assets, 13).
 - Parallelism: builders only on disjoint paths; never run the asset artist while the operator needs Studio.
