@@ -40,3 +40,14 @@ Next, in order:
 6. Verdict keep/discard in T4. If kept: plan how Rehearse enters the starter (specs folder + Rojo mapping + a tools/rehearse.sh) and the skill (stage 10 and gate 2 use it), as a separate feature.
 Afterwards (feature list from L3): layer 2 deterministic economy simulation (Lune / Luau Execution, no physics), Blender headless, market + fair monetization design (sell time, convenience and cosmetics; no blocked progress, fake urgency or paid random items without odds), game-design lenses for the critic, then a trial game, a REAL tycoon (data, purchases, rejoin), to keep/discard each capability.
 Pending human decisions from v3.1: merge feat/v3-1-evidence (this repo) and fix/v3-1-evidence (roblox-starter), push the starter (the template is cloned from GitHub), re-run sh tools/install-global.sh.
+
+## Driver iteration log (2026-11-30, after "seguí")
+Worktree commit on spike/rehearse (Course.luau + tools/rehearse-at.sh). Still FAILING on the fixed 8912a84, so still a driver problem; K2/K3 against 5a13333 / 098f2e9 not run yet.
+Findings (each one verified by a run):
+1. `fell before S1_P1` was the driver. The character stood on the spawn pad but never jumped: `hum.Jump = true` has NO effect because the default client control script overwrites it every frame (state stayed `Running`). Use `hum:ChangeState(Enum.HumanoidStateType.Jumping)`. This matters for any bot that drives a real client Humanoid.
+2. Calling ChangeState(Jumping) while airborne launches the character (y=385). Only jump when `FloorMaterial ~= Air`.
+3. Fall threshold must be relative to the spawn height, and the driver must wait to stand on the pad first (the character can spawn before the sector exists).
+4. Ledge probe 1 stud ahead jumps at the right moment for 6 stud gaps (Stage 1 passes). A "step up" rule that fires 14 studs early is wrong; removed.
+Current state: K2 passes S1, S2_P1, S2_P2 and gets `stuck before S2_P3` (y=4, z=-106, Air): the gap-8 / +3 step is the marginal jump; the jump from 1 stud before the edge probably falls just short. Try jumping at 0.5 stud, or sprint (WalkSpeed is the server's measured max, do not change it) and look at the trace around z=-98..-106.
+K3 (bunny-hop on checkpoint pads) fell leaving Checkpoint1: hop mode keeps jumping while it walks toward the next piece and drifts off the edge. A real M3 case should hop IN PLACE on the pad for ~1 s, then continue; implement that (hold position with MoveTo to the pad center while hopping, then release).
+Honest note on the keep/discard question: Rehearse itself works (K1 PASS). What costs time is that a Humanoid driver for a precision-platforming course is its own piece of engineering. Weigh that when deciding keep/discard; a precise movement bot may be better served by a server-side scripted path than a client walker.
