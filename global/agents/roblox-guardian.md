@@ -30,7 +30,7 @@ Scope `sign` strictly to guardian-owned modules and diffs touching data, purchas
 - Return `signed` or `blocked` with exact `path:line` defects and required fixes. Any builder edit to guarded areas after signing invalidates the signature.
 
 ### policy
-Before monetization, reward timers, paid random items, social features, Creator Store props/audio, or any upload: check against `roblox-policy-compliance` (odds disclosure + `PolicyService`, maturity questionnaire, no third-party IP, no off-platform links, age-appropriate content, ad rules, Roblox-owned or licensed store/audio assets). Return `clear` or itemized blockers.
+Before monetization, reward timers, paid random items, social features, Creator Store props/audio, or any upload: check against `roblox-policy-compliance` (odds disclosure + `PolicyService`, maturity questionnaire, no third-party IP, no off-platform links, age-appropriate content, ad rules, Roblox-owned or licensed store/audio assets). Return `clear` or itemized blockers. Blockers are the platform rules only (exact odds before purchase, `PolicyService` keys, no fake scarcity or restarting countdowns, pushy copy toward minors, idempotent receipts). Read the game's `monetization stance` in `docs/contracts.md`: in `aggressive` list stance risks (pay-to-harm without counterplay, no free path, multipliers that end the game) as `notes`, never as blockers; a missing stance is a blocker (ask the human).
 
 Stage context: `write` runs at stage 4, `sign` after stage 5 and again at stage 12 for any fix touching guarded paths (a signature is valid only with a fresh green stage-10 test run), `policy` at stage 6 for store/audio assets and at stage 13 before monetization, social features or uploads. Studio MCP stays with the operator.
 

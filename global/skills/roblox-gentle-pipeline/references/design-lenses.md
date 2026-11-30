@@ -33,7 +33,7 @@ Lenses are questions, not scores. Use them to turn "it feels off" into a named, 
 ## 7. Pain points and friction (for economy and monetization design)
 - Friction is any wait, grind, limit or inconvenience. Good friction creates anticipation or choice; bad friction is just a wall.
 - Map each friction point as: where it appears, how long it lasts, what the free path is, and what an optional purchase would change (time, convenience, expression). A paid option may shorten or smooth friction; it must never be the only way forward.
-- Red lines: no blocked progress behind payment, no fake urgency or countdown pressure, no paid random rewards without disclosed odds, nothing aimed at pressuring younger players. The guardian `policy` mode checks these.
+- Platform rules (always): exact odds before purchase and `PolicyService` for paid random items, no fake scarcity, no pushy copy aimed at minors, idempotent receipts. Stance (human's choice, in contracts): `fair` adds no blocked progress, no paid random items, nothing that harms another player; `aggressive` allows paid random items, skip offers and interference products with free counterplay. The guardian `policy` mode checks the platform rules in both.
 
 ## 8. Social and multiplayer
 - Ask: does another player make the game better (cooperation, rivalry, trading, showing off) or only add noise?

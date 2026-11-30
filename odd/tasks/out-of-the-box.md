@@ -5,7 +5,7 @@ Related: odd/tasks/playtest-bot.md (Rehearse spike, paused), odd/tasks/roblox-wo
 ## Specs
 S1 Monetization + economy: "mercado y marketing tiene que ver mas tambien en como se disena el juego para la rentabilidad, piensa y propone mecanismos de recompensas, puntos de dolor y demas para anadir compras en robux dentro del juego".
 - Deliver a skill `roblox-economy-monetization`: sources/sinks templates, reward loops, friction points, purchase placements in the loop, reference price tiers.
-- Fair-design line (agent proposal, to be confirmed by the human): sell time, convenience and cosmetics; free path always playable; no blocked progress, no fake urgency, no paid random items without disclosed odds (guardian `policy` reviews).
+- Stance (human's choice per game, recorded in contracts): `fair` or `aggressive`. Platform rules hold in both (exact odds + PolicyService for paid random items, no fake scarcity, no pushy copy, idempotent receipts); the skill separates them from fair-only rules (guardian `policy` checks the platform rules; stance risks are notes).
 - Deterministic economy simulation (Lune, no physics, no Studio): "how many minutes until a free player reaches upgrade N" as a test with exact numbers.
 - Keep if (measurable): in the trial tycoon the sim flags at least one real pacing defect that the human confirms in a playtest, OR the playtested time to the first three upgrades is within 25% of the sim's numbers; AND guardian `policy` returns `clear`. Discard if the playtest contradicts the sim by more than 50%.
 S2 Game-design lenses: knowledge for the critic and the fun verdict (MDA, game feel, difficulty curves, first-minute and session arc). Not a new skill: a reference file the critic reads.
@@ -23,7 +23,7 @@ T2 S1 research + skill + Lune economy sim template - built: global/skills/roblox
 T3 S3 Blender spike - built and verified on disk, NOT in Studio: templates/blender/make_prop.py + verify_fbx.py (Blender 4.5.2). Crate 4x3x4 studs, 44 tris: generator report == re-imported FBX bbox; budget violation -> exit 1; calibration cube 10x10x10 ok. A first run caught my own Y/Z axis mix-up (size must be Roblox axes). OPEN (human): upload/import the calibration cube and measure it in Studio to confirm import scale; keep criterion (prop in Studio at the right scale in < 10 min) is unproven until then.
 T4 S4 library - contract docs/piece-contract.md + pilot piece. Decision (user, "dale"): pieces live in roblox-starter `pieces/`. Pilot: roblox-starter ce2d44a pieces/checkpoints (from tycoon-mini 8912a84), `sh tools/check-piece.sh checkpoints` -> PIECE_OK (CHECK_OK; Lune 8+37+89+45 pass); negative checks fail as intended (gate ABOVE=20 and =6). OPEN: UNSIGNED by the guardian (needs consent to run it in the starter repo), extraction not run in Studio, keep criterion (>= 2 pieces assembled faster than writing them) only measurable in T6.
 T5 playtest bot: resume driver (odd/tasks/playtest-bot.md Handoff) - pending, deferred by the user
-T6 S6 trial tycoon with keep/discard report - pending (needs T1-T4)
+T6 S6 trial tycoon with keep/discard report - specified in odd/tasks/tycoon-trial.md (slice 1, stance aggressive); pending
 
 ## Slice boundary
 2026-11-30: feat/v3-1-evidence passed ~400 authored lines (506) at commit 5314ca2. Slice 1 = v3.1 rules (01fa7eb, bf8da27); slice 2 = playtest spike docs; slice 3 = lenses, economy skill, Blender templates, piece contract. Choose the delivery shape (one PR vs chained PRs) when publishing.
