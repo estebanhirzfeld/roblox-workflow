@@ -159,6 +159,9 @@ Each is pass | fail | unverified; **an unverified gate blocks pass**. The perf f
 ### Iteration budget
 After 2 fix passes per gate type, stop and ask the human: ship, continue (name the next pass), or cut.
 
+### Blender headless (controlled props)
+For props that need an exact size, a triangle budget or UVs, generate them with `templates/blender/make_prop.py` (`/Applications/Blender.app/Contents/MacOS/Blender -b --python make_prop.py -- --name X --size X Y Z --max-tris N --out dir`; 1 Blender unit = 1 stud, size in Roblox axes, base-centre pivot). It exits 1 when the budget or size is violated and writes `<name>.report.json`; `verify_fbx.py` re-imports the FBX and measures the file on disk. `generate_mesh` stays a shape donor only. Upload/import and the Roblox import scale are human steps: before the first prop of a game, import `--calibrate` (a 10x10x10 cube), measure it in Studio and record the scale in the manifest; until then `import_scale_verified_in_studio` is false and sizes are `assumed`. Record every accepted prop in `assets/manifest.json` with its report.
+
 ### Audio and store assets
 Prefer Roblox-owned or licensed. Record creator + id in the manifest. Human listens once before the slice passes. Store assets go through guardian `policy` before use.
 

@@ -12,6 +12,8 @@ cp "$AGENT_DIR"/roblox-*.md "$BAK/" 2>/dev/null || true
 cp global/skills/roblox-gentle-pipeline/SKILL.md "$SKILL_DIR/SKILL.md"
 rm -rf "$SKILL_DIR/references"
 cp -R global/skills/roblox-gentle-pipeline/references "$SKILL_DIR/references"
+rm -rf "$SKILL_DIR/templates"
+cp -R global/skills/roblox-gentle-pipeline/templates "$SKILL_DIR/templates"
 cp global/agents/roblox-*.md "$AGENT_DIR/"
 rm -rf "$HOME/.agents/skills/roblox-economy-monetization"
 cp -R global/skills/roblox-economy-monetization "$HOME/.agents/skills/roblox-economy-monetization"
