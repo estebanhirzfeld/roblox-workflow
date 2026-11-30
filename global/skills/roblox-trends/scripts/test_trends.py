@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect  # noqa: E402
 import collect_http  # noqa: E402
 import collect_youtube  # noqa: E402
+import report_youtube  # noqa: E402
 import report  # noqa: E402
 
 
@@ -168,12 +169,41 @@ class YoutubeTests(unittest.TestCase):
                 os.environ["YOUTUBE_API_KEY"] = old
 
 
+class YoutubeReportTests(unittest.TestCase):
+    def snaps(self):
+        yt = {"collectedAt": "2026-11-30T12:00:00Z", "windowDays": 7, "videos": {
+            "v1": {"title": "I played Steal An Egg for 24h", "channelTitle": "A", "publishedAt": "2026-11-29T12:00:00Z", "views": 1000, "likes": 10},
+            "v2": {"title": "my best trail #stealanegg #shorts", "channelTitle": "B", "publishedAt": "2026-11-30T00:00:00Z", "views": 500, "likes": 5},
+            "v3": {"title": "Mean girl story", "channelTitle": "A", "publishedAt": "2026-11-28T12:00:00Z", "views": 4000, "likes": 1},
+            "v4": {"title": "tycoon time", "channelTitle": "C", "publishedAt": "2026-11-30T11:00:00Z", "views": 90, "likes": 1}}}
+        rb = {"collectedAt": "2026-11-30T11:00:00Z", "details": {"1": {"name": "[NEW] Steal An Egg", "playing": 600000, "genre": "All"}, "2": {"name": "Tycoon", "playing": 5, "genre": "All"}}}
+        return yt, rb
+
+    def test_title_and_hashtag_matching(self):
+        rep = report_youtube.build(*self.snaps())
+        self.assertEqual([g["game"] for g in rep["games"]], ["[NEW] Steal An Egg"])
+        g = rep["games"][0]
+        self.assertEqual((g["videos"], g["views"], g["channels"], g["playing"]), (2, 1500, 2, 600000))
+        self.assertEqual(rep["matchedVideos"], 2)
+
+    def test_generic_name_is_ignored(self):
+        rep = report_youtube.build(*self.snaps())
+        self.assertNotIn("Tycoon", [g["game"] for g in rep["games"]])  # only generic words: cannot identify a game
+        self.assertEqual(rep["matchedVideos"], 2)
+
+    def test_velocity_shares_and_stability(self):
+        rep = report_youtube.build(*self.snaps())
+        self.assertEqual(rep["fastestUnmatched"][0]["id"], "v3")
+        self.assertEqual(rep["shortsSharePct"], 25.0)
+        self.assertEqual(report_youtube.render(rep, 5), report_youtube.render(report_youtube.build(*self.snaps()), 5))
+
+
 class IsolatedRunTests(unittest.TestCase):
     def test_scripts_start_under_isolated_mode(self):
         import subprocess
 
         here = os.path.dirname(os.path.abspath(__file__))
-        for script in ("collect.py", "collect_http.py", "collect_youtube.py", "report.py"):
+        for script in ("collect.py", "collect_http.py", "collect_youtube.py", "report.py", "report_youtube.py"):
             r = subprocess.run([sys.executable, "-I", os.path.join(here, script), "--help"], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, f"{script}: {r.stderr[-300:]}")
 

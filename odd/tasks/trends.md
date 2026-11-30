@@ -24,6 +24,7 @@ T7 collect.py, collect_http.py, report.py, 12 offline tests, skill roblox-trends
 T7c probe browser sources - done: Playwright works (Chrome launches in ~4 s) but none of the four browser sources gives usable data today
 T7d YouTube collector - built: collect_youtube.py (official API v3, key ONLY from env YOUTUBE_API_KEY), 3 offline tests incl. key-never-in-errors. NOT run against the real API: the safety policy blocks the agent from reading the key file, so the human runs the first snapshot. Design change: an earlier version read a key file; dropped it.
 T7e skill source-status section - done
+T7f report_youtube.py - done: cross report; 18 offline tests; real run on 174 videos (32 matched = 18.4%). Calibration finding from real data: hashtags (#stealanegg) identify games that titles do not; generic names (Tycoon) caused false matches -> GENERIC stoplist. T7d first real snapshot ran by the human: 174 videos, key never seen by the agent.
 
 ## Log
 L1 user request quoted above.
