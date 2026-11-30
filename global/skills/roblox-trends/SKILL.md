@@ -21,6 +21,9 @@ Split of work: **scripts collect and compute** (no model, same input gives the s
 
 Growth needs time: take a snapshot, take another 6 h or more later, then `report.py` shows `playingGrowthPct`. One snapshot shows level, not momentum. A schedule (launchd or cron) is the human's decision; never install one unasked.
 
+## Source status (tested 2026-11-30; re-test before relying on a source)
+Works: Roblox Explore API, DevForum, Rolimons. Not collected: **Google Trends** (HTTP 429 from headless Chrome), **TikTok** (page hangs, no data), **YouTube** (renders but never completes in headless Chrome), **Reddit** (RSS 404), **roblox.com/charts** (redundant: its list comes from the Explore API). Playwright works in this setup (venv `~/.local/share/roblox-trends/venv`, installed Google Chrome with `channel="chrome"`, no browser download) and is the tool for a future JS-only source, but these sites currently give no usable data. Honest options: YouTube Data API (the human's free key) or channel RSS feeds from a human-chosen channel list; Google Trends by manual CSV export. Do not claim external-demand evidence (YouTube, TikTok, search) without one of these.
+
 ## How to analyze (the model's part)
 1. Run the collectors if the newest snapshot is older than a day (check `collectedAt`).
 2. Read `report.py` output. Separate **level** (who is big) from **momentum** (who is growing) and from **age** (who is new). Big and old games are the competition and the benchmark; new, liked and growing games are the signal.
