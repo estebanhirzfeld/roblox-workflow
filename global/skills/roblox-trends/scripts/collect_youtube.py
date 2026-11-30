@@ -34,27 +34,50 @@ class QuotaOrKeyError(RuntimeError):
     pass
 
 
-def call(path, params, key, sleep):
-    """GET an API endpoint. The key is added here and is never part of an error message."""
+def call(path, params, key, sleep, retries=3):
+    """GET an API endpoint, retrying 429/5xx with backoff. The key is added here and is never part of an error message."""
+    delay = 2.0
+    for attempt in range(retries + 1):
+        try:
+            return _call_once(path, params, key, sleep)
+        except urllib.error.HTTPError as err:
+            if err.code in (429, 500, 502, 503, 504) and attempt < retries:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise _http_error(path, err) from None
+        except (urllib.error.URLError, TimeoutError) as err:
+            if attempt < retries:
+                time.sleep(delay)
+                delay *= 2
+                continue
+            raise RuntimeError(f"{path}: network error {type(err).__name__}") from None
+        except ValueError:
+            raise RuntimeError(f"{path}: response was not valid JSON") from None
+    raise RuntimeError(f"{path}: unreachable")
+
+
+def _call_once(path, params, key, sleep):
     url = f"{API}/{path}?{urllib.parse.urlencode(dict(params, key=key))}"
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        body = json.load(resp)
+    time.sleep(sleep)
+    return body
+
+
+def _http_error(path, err):
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = json.load(resp)
-        time.sleep(sleep)
-        return body
-    except urllib.error.HTTPError as err:
-        try:
-            detail = json.load(err)["error"]
-            reason = ",".join(e.get("reason", "") for e in detail.get("errors", [])) or "unknown"
-            message = detail.get("message", "")
-        except Exception:
-            reason, message = "unknown", ""
-        if err.code in (400, 403):
-            raise QuotaOrKeyError(f"{path}: HTTP {err.code} ({reason}) {message}") from None
-        raise RuntimeError(f"{path}: HTTP {err.code} ({reason})") from None
-    except (urllib.error.URLError, TimeoutError) as err:
-        raise RuntimeError(f"{path}: network error {type(err).__name__}") from None
+        detail = json.load(err)["error"]  # reads and consumes the body
+        reason = ",".join(e.get("reason", "") for e in detail.get("errors", [])) or "unknown"
+        message = detail.get("message", "")
+    except Exception:
+        reason, message = "unknown", ""
+    finally:
+        err.close()
+    if err.code in (400, 403):
+        return QuotaOrKeyError(f"{path}: HTTP {err.code} ({reason}) {message}")
+    return RuntimeError(f"{path}: HTTP {err.code} ({reason})")
 
 
 def collect(queries, days, key, now, sleep, getter=call):

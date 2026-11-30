@@ -41,13 +41,13 @@ def collect_devforum(sleep, getter=fetch):
     return {"schema": 1, "source": "devforum", "periods": out}
 
 
-def collect_rolimons(sleep, getter=fetch, keep=500):
+def collect_rolimons(sleep, getter=fetch, keep=500):  # keep=0 stores every game
     data = getter(ROLIMONS, sleep)
     if not data.get("success"):
         raise RuntimeError("rolimons reported success=false")
     games = [{"placeId": pid, "name": v[0], "playing": v[1]} for pid, v in data.get("games", {}).items()]
     games.sort(key=lambda g: (-g["playing"], g["placeId"]))
-    return {"schema": 1, "source": "rolimons", "gameCount": data.get("game_count"), "games": games[:keep]}
+    return {"schema": 1, "source": "rolimons", "gameCount": data.get("game_count"), "games": games[:keep] if keep else games}
 
 
 def main():
@@ -55,11 +55,12 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--source", required=True, choices=["devforum", "rolimons"])
     p.add_argument("--sleep", type=float, default=1.0)
+    p.add_argument("--keep", type=int, default=500, help="rolimons: store the top N games by players (0 = all ~8000)")
     p.add_argument("--now")
     a = p.parse_args()
     now = datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now(datetime.timezone.utc)
     try:
-        snap = collect_devforum(a.sleep) if a.source == "devforum" else collect_rolimons(a.sleep)
+        snap = collect_devforum(a.sleep) if a.source == "devforum" else collect_rolimons(a.sleep, keep=a.keep)
     except RuntimeError as err:
         print(f"collect failed: {err}", file=sys.stderr)
         return 1

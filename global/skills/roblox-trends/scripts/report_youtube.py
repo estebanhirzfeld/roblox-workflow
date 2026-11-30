@@ -60,8 +60,11 @@ def build(yt, roblox):
     index = game_index(roblox)
     games, unmatched, rows = {}, [], []
     for vid, v in sorted(yt["videos"].items()):
-        age = max((now - parse_ts(v["publishedAt"])).total_seconds() / 86400, MIN_AGE_DAYS) if v.get("publishedAt") and v["publishedAt"] != "x" else None
-        row = {"id": vid, "title": v["title"], "channel": v["channelTitle"], "views": v["views"], "likes": v["likes"], "ageDays": round(age, 1) if age else None,
+        try:
+            age = max((now - parse_ts(v["publishedAt"])).total_seconds() / 86400, MIN_AGE_DAYS)
+        except (KeyError, TypeError, ValueError):
+            age = None  # missing or malformed date: no velocity for this video
+        row = {"id": vid, "title": v["title"], "channel": v["channelTitle"], "channelId": v.get("channelId") or v["channelTitle"], "views": v["views"], "likes": v["likes"], "ageDays": round(age, 1) if age else None,
                "viewsPerDay": round(v["views"] / age) if age else None, "short": "#short" in v["title"].lower()}
         hit = match(v, index)
         row["games"] = hit
@@ -78,12 +81,12 @@ def build(yt, roblox):
     total_views = sum(r["views"] for r in rows) or 1
     by_channel = {}
     for r in rows:
-        by_channel[r["channel"]] = by_channel.get(r["channel"], 0) + r["views"]
+        by_channel[r["channelId"]] = by_channel.get(r["channelId"], 0) + r["views"]
     top_channels = sorted(by_channel.items(), key=lambda kv: (-kv[1], kv[0]))[:5]
     return {
         "collectedAt": yt["collectedAt"], "robloxSnapshot": roblox["collectedAt"], "videos": len(rows), "windowDays": yt["windowDays"],
         "matchedVideos": sum(1 for r in rows if r["games"]), "matchedSharePct": round(sum(1 for r in rows if r["games"]) / max(len(rows), 1) * 100, 1),
-        "shortsSharePct": round(sum(1 for r in rows if r["short"]) / max(len(rows), 1) * 100, 1),
+        "shortsHashtagSharePct": round(sum(1 for r in rows if r["short"]) / max(len(rows), 1) * 100, 1),
         "top5ChannelsSharePct": round(sum(v for _, v in top_channels) / total_views * 100, 1),
         "games": game_rows,
         "fastestUnmatched": sorted(unmatched, key=lambda r: (-(r["viewsPerDay"] or 0), r["id"]))[:10],
@@ -93,7 +96,7 @@ def build(yt, roblox):
 
 def render(rep, top):
     out = [f"# YouTube x Roblox ({rep['collectedAt']}, Roblox snapshot {rep['robloxSnapshot']})",
-           f"{rep['videos']} videos in {rep['windowDays']} d; {rep['matchedVideos']} matched to a game ({rep['matchedSharePct']}%); shorts {rep['shortsSharePct']}%; top-5 channels hold {rep['top5ChannelsSharePct']}% of views.", rep["caveat"], "", "## Games by YouTube views"]
+           f"{rep['videos']} videos in {rep['windowDays']} d; {rep['matchedVideos']} matched to a game ({rep['matchedSharePct']}%); titles tagged #short(s) {rep['shortsHashtagSharePct']}%; top-5 channels hold {rep['top5ChannelsSharePct']}% of views.", rep["caveat"], "", "## Games by YouTube views"]
     for g in rep["games"][:top]:
         out.append(f"- {g['game']}: {g['videos']} videos, {g['views']} views, {g['channels']} channels; {g['playing']} playing now")
     if not rep["games"]:
