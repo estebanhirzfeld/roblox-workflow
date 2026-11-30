@@ -43,8 +43,8 @@ Short goal (this minute), mid goal (this session), long goal (this week). Daily/
 ## Simulation rules (deterministic)
 - Pure Luau, fixed time step, no randomness (or a seeded PRNG written in the file). Same inputs, same outputs, exact numbers asserted.
 - Model what actually matters: generators with `cost = base * growth^owned`, income per second, upgrades, boosts, and a buyer policy (greedy best payback is a good default "reasonable player").
-- Assert: every upgrade reachable by a free player within the target time; no dead end (income never zero while the next cost is positive); a boost shortens a stage by at most the intended factor; no stage becomes trivial (time gate not below its minimum).
+- `templates/economy-sim.luau` asserts exactly: every generator is bought at least once by a free player within the simulated time (no dead end or wall); first generator bought by `MAX_FIRST_BUY` (60 s); last generator bought by `MAX_LAST_BUY` (1200 s) and not before `MIN_LAST_BUY` (120 s); each generator's first buy at least `MIN_STAGE_GAP` (5 s) after the previous one; an x2 boost speeds the last generator by 1.3x-2.5x. Tune these constants with the contracts' numbers. It does not model upgrades, prestige, or income outside the listed generators.
 - Label results "model" until a real playtest confirms pacing; the sim proves the math, not the fun.
 
 ## Common balance defects the sim should catch
-Untuned walls (a cost jump no income can cross in reasonable time), runaway inflation (income grows faster than costs so everything is trivial), dead ends (nothing affordable and no income), boosts that make the free path pointless, and first-purchase delay that is too long (aim: first upgrade within the first minute).
+Within the modelled generators: untuned walls or dead ends (a generator never bought, or bought after the upper bound), a too-trivial curve (last generator bought before `MIN_LAST_BUY`, or stages skipped under `MIN_STAGE_GAP`), boosts outside the 1.3x-2.5x band, and first-purchase delay that is too long (aim: first upgrade within the first minute).
