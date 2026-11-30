@@ -16,7 +16,7 @@ S6 Evidence: every claim is Verified/Assumed/Unverified with the command or capt
 - Publishing a place and enabling API access are human steps; Studio operator and `rojo serve` human steps as in the pipeline.
 
 ## Tasks
-T1 contracts.md for slice 1 with the stance and a Session Scenario driven by real input - pending
+T1 contracts.md for slice 1 - DONE as a drop-in draft: odd/tasks/tycoon-trial/rebanada-1-contracts.md, with numbers from odd/tasks/tycoon-trial/economy-sim.luau (lune run: ECONOMY_OK; first buys 25/213/538 s; x2 = 2.00x). Copy it to the new game's docs/contracts.md and re-run the sim there.
 T2 economy numbers + Lune sim tuned - pending
 T3 game repo from the starter (roblox-new-game), slice 0 (needs the starter pushed) - pending
 T4 guarded modules: data, currency, purchases (guardian write) - pending
