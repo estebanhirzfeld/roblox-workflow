@@ -15,15 +15,15 @@ S3 Report computes metrics (breakout rule, genre share, growth) in code; the mod
 | Reddit r/roblox RSS | HTTP | 404, blocked; needs OAuth: not collected |
 | Google Trends | Playwright (Chrome channel, headless) | BLOCKED: HTTP 429 on first request. Not retried (S2). Alternative: pytrends (unofficial, same 429 risk) or manual CSV export by the human |
 | TikTok /tag/roblox | Playwright | HUNG until the 75 s hard limit, no page. Treated as blocked (S2). Official Research API needs approval |
-| roblox.com/charts/top-trending | Playwright | goto domcontentloaded timed out (25 s) twice-class; curl gets the static shell (70 KB) |
-| YouTube search | Playwright | goto domcontentloaded timed out (25 s); retry with `commit` pending |
+| roblox.com/charts/top-trending | Playwright (wait_until=commit) | Loads (HTTP 200, 0.6 s) but the rendered text holds only the intro and FAQ; the game list comes from the same Explore API already collected. REDUNDANT: no collector needed |
+| YouTube search | Playwright | domcontentloaded timed out (25 s); with `commit` the server answered 200 in 0.6 s but the page never finished rendering and the 60 s hard limit killed it. UNRELIABLE, not collected. Options without a browser: official YouTube Data API (needs the human's free key) or channel RSS feeds (no key, curated channel list chosen by the human) |
 Setup: venv ~/.local/share/roblox-trends/venv with playwright (no browser download; uses installed Google Chrome via channel="chrome"). macOS has no `timeout`: use `perl -e 'alarm N; exec @ARGV'`.
 
 ## Tasks
 T7 collect.py, collect_http.py, report.py, 12 offline tests, skill roblox-trends - done c98cfb5
-T7c probe browser sources - in progress (YouTube and charts retry)
-T7d browser collectors for sources that respond - pending
-T7e skill update with the browser sources and final status - pending
+T7c probe browser sources - done: Playwright works (Chrome launches in ~4 s) but none of the four browser sources gives usable data today
+T7d YouTube collector - blocked on a human choice: API key or curated channel list
+T7e skill: document source status honestly - pending
 
 ## Log
 L1 user request quoted above.
