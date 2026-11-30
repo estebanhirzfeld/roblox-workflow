@@ -10,11 +10,13 @@ Each game is its own repo, created from the [roblox-starter](https://github.com/
 sh tools/install-global.sh
 ```
 
-It runs `tools/check-global.sh` first, backs up the installed copies, then installs:
+It runs `tools/check-global.sh` first, copies everything it is about to replace to `~/.gentle-shell/agent/.roblox-workflow-bak-<time>/`, then installs:
 
-- `global/skills/roblox-gentle-pipeline/SKILL.md` to `~/.agents/skills/roblox-gentle-pipeline/`
+- skills (whole folders) to `~/.agents/skills/`: `roblox-gentle-pipeline` (with `references/` design lenses and `templates/blender/`), `roblox-economy-monetization` (with the Lune economy sim) and `roblox-trends` (collectors, reports and tests)
 - `global/agents/roblox-*.md` to `~/.gentle-shell/agent/agents/`
 - `tools/new-game.sh` to `~/.local/bin/roblox-new-game`
+
+`sh tools/test-all.sh` runs everything deterministic here (guard, installer syntax, 24 trends tests, the economy sim including a case that must fail, and the Blender prop round trip) and ends with `ALL_OK`.
 
 Edit the files here, never the installed copies, then re-run the installer.
 
@@ -37,7 +39,11 @@ Then open Gentle Shell in `~/Desktop/my-game` and continue from stage 0.
 | `global/skills/roblox-gentle-pipeline/SKILL.md` | Stages 0-14, roles, gates 1-8, cross-cutting rules |
 | `global/agents/roblox-*.md` | art director, asset artist, builder, critic, guardian |
 | `tools/check-global.sh` | Fails on game-specific content or pinned models |
-| `tools/install-global.sh` | Installs the skill, the agents and `roblox-new-game` |
+| `tools/install-global.sh` | Installs the skills, the agents and `roblox-new-game`, with a backup |
+| `tools/test-all.sh` | All deterministic checks, ends `ALL_OK` |
+| `docs/piece-contract.md` | What a reusable verified piece is (today zero pieces meet the bar) |
+| `global/skills/roblox-economy-monetization/` | Fair monetization rules + deterministic economy simulation |
+| `global/skills/roblox-trends/` | Collectors (Roblox, DevForum, Rolimons, YouTube) and reports; the model only analyzes |
 | `tools/new-game.sh` | Creates a game repo from the starter template and clones it |
 | `docs/profile-roblox.md` | Paste-ready `roblox` profile and fallbacks (the config file is human-controlled) |
 | `odd/tasks/` | Specs and evidence for each workflow version |
