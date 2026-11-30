@@ -22,7 +22,7 @@ Setup: venv ~/.local/share/roblox-trends/venv with playwright (no browser downlo
 ## Tasks
 T7 collect.py, collect_http.py, report.py, 12 offline tests, skill roblox-trends - done c98cfb5
 T7c probe browser sources - done: Playwright works (Chrome launches in ~4 s) but none of the four browser sources gives usable data today
-T7d YouTube collector - blocked on a human choice: API key or curated channel list
+T7d YouTube collector - built: collect_youtube.py (official API v3, key ONLY from env YOUTUBE_API_KEY), 3 offline tests incl. key-never-in-errors. NOT run against the real API: the safety policy blocks the agent from reading the key file, so the human runs the first snapshot. Design change: an earlier version read a key file; dropped it.
 T7e skill source-status section - done
 
 ## Log

@@ -8,6 +8,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect  # noqa: E402
 import collect_http  # noqa: E402
+import collect_youtube  # noqa: E402
 import report  # noqa: E402
 
 
@@ -123,12 +124,56 @@ class HttpSourceTests(unittest.TestCase):
             collect_http.collect_rolimons(0, getter=lambda url, sleep: {"success": False})
 
 
+class YoutubeTests(unittest.TestCase):
+    def getter(self, path, params, key, sleep):
+        if path == "search":
+            return {"items": [{"id": {"videoId": "b"}}, {"id": {"videoId": "a"}}]} if params["q"] == "q1" else {"items": [{"id": {"videoId": "a"}}, {"id": {}}]}
+        return {"items": [{"id": i, "snippet": {"title": i, "channelId": "c", "channelTitle": "C", "publishedAt": "x"}, "statistics": {"viewCount": "10", "likeCount": "2"}} for i in params["id"].split(",")]}
+
+    def test_collect_dedupes_sorts_and_records_queries(self):
+        import datetime as dt
+
+        snap = collect_youtube.collect(["q2", "q1"], 7, "K", dt.datetime(2026, 11, 30, tzinfo=dt.timezone.utc), 0, getter=self.getter)
+        self.assertEqual(sorted(snap["videos"]), ["a", "b"])
+        self.assertEqual(snap["videos"]["a"]["queries"], ["q1", "q2"])
+        self.assertEqual(snap["videos"]["a"]["views"], 10)
+        self.assertEqual(snap["videos"]["a"]["comments"], 0)  # missing statistic -> 0
+        self.assertEqual(snap["queries"], ["q1", "q2"])
+
+    def test_key_is_never_in_the_error_text(self):
+        import io
+        import urllib.error
+
+        def boom(req, timeout=0):
+            raise urllib.error.HTTPError(req.full_url, 403, "x", {}, io.BytesIO(b'{"error":{"message":"quota","errors":[{"reason":"quotaExceeded"}]}}'))
+
+        orig = collect_youtube.urllib.request.urlopen
+        collect_youtube.urllib.request.urlopen = boom
+        try:
+            with self.assertRaises(collect_youtube.QuotaOrKeyError) as ctx:
+                collect_youtube.call("search", {"q": "x"}, "SECRETKEY123", 0)
+        finally:
+            collect_youtube.urllib.request.urlopen = orig
+        self.assertNotIn("SECRETKEY123", str(ctx.exception))
+        self.assertIn("quotaExceeded", str(ctx.exception))
+
+    def test_no_key_exits_2(self):
+        old = os.environ.pop("YOUTUBE_API_KEY", None)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                sys.argv = ["collect_youtube.py", "--out", d]
+                self.assertEqual(collect_youtube.main(), 2)
+        finally:
+            if old is not None:
+                os.environ["YOUTUBE_API_KEY"] = old
+
+
 class IsolatedRunTests(unittest.TestCase):
     def test_scripts_start_under_isolated_mode(self):
         import subprocess
 
         here = os.path.dirname(os.path.abspath(__file__))
-        for script in ("collect.py", "collect_http.py", "report.py"):
+        for script in ("collect.py", "collect_http.py", "collect_youtube.py", "report.py"):
             r = subprocess.run([sys.executable, "-I", os.path.join(here, script), "--help"], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, f"{script}: {r.stderr[-300:]}")
 
