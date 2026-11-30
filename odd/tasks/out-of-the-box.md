@@ -21,9 +21,12 @@ S6 Trial: "hacer una prueba para ver que se queda y que se descarta": a real tyc
 T1 S2 lenses reference file + critic reads it - done 9ec1057 (GLOBAL_OK; not yet exercised by a real critic run)
 T2 S1 research + skill + Lune economy sim template - built: global/skills/roblox-economy-monetization (SKILL.md + templates/economy-sim.luau). Verified: sim exit 0 on the sample economy (first buys 10/90/234 s, x2 boost 2.11x) and exit 1 with ECONOMY_FAIL on a deliberate cost wall; a first run found a real bug (`process` needs require("@lune/process")), fixed. Sources: Roblox Creator Hub monetization, paid-random-items policy, recommended strategies; idle-game math (Kongregate, GDC Pecorella). NOT yet validated: guardian `policy` on a real game and the keep criterion (sim catches a real defect in the trial tycoon) -> T6.
 T3 S3 Blender spike - built and verified on disk, NOT in Studio: templates/blender/make_prop.py + verify_fbx.py (Blender 4.5.2). Crate 4x3x4 studs, 44 tris: generator report == re-imported FBX bbox; budget violation -> exit 1; calibration cube 10x10x10 ok. A first run caught my own Y/Z axis mix-up (size must be Roblox axes). OPEN (human): upload/import the calibration cube and measure it in Studio to confirm import scale; keep criterion (prop in Studio at the right scale in < 10 min) is unproven until then.
-T4 S4 library: define the piece contract and extract ONE piece from tycoon-mini as the pilot (checkpoints) - pending
+T4 S4 library - contract written: docs/piece-contract.md. Pilot extraction (checkpoints from tycoon-mini 8912a84) pending a human decision on where pieces live.
 T5 playtest bot: resume driver (odd/tasks/playtest-bot.md Handoff) - pending, deferred by the user
 T6 S6 trial tycoon with keep/discard report - pending (needs T1-T4)
+
+## Slice boundary
+2026-11-30: feat/v3-1-evidence passed ~400 authored lines (506) at commit 5314ca2. Slice 1 = v3.1 rules (01fa7eb, bf8da27); slice 2 = playtest spike docs; slice 3 = lenses, economy skill, Blender templates, piece contract. Choose the delivery shape (one PR vs chained PRs) when publishing.
 
 ## Log
 L1 (user, 2026-11-30): "la idea con este workflow es conseguir lo que promete Metain (lo que promete no lo que es) como lo ves?"
