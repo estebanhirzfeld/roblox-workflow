@@ -18,8 +18,8 @@ S5 Determinism rule for any bot or test: "siempre y cuando sea determinista, si 
 S6 Trial: "hacer una prueba para ver que se queda y que se descarta": a real tycoon (data, purchases, rejoin) exercising S1-S4 and the paused bot.
 
 ## Tasks
-T1 S2 lenses reference file (global/skills/roblox-gentle-pipeline/references/) + critic reads it - pending
-T2 S1 research (Roblox monetization policy and design) + skill draft + Lune economy sim template - pending
+T1 S2 lenses reference file + critic reads it - done 9ec1057 (GLOBAL_OK; not yet exercised by a real critic run)
+T2 S1 research + skill + Lune economy sim template - built: global/skills/roblox-economy-monetization (SKILL.md + templates/economy-sim.luau). Verified: sim exit 0 on the sample economy (first buys 10/90/234 s, x2 boost 2.11x) and exit 1 with ECONOMY_FAIL on a deliberate cost wall; a first run found a real bug (`process` needs require("@lune/process")), fixed. Sources: Roblox Creator Hub monetization, paid-random-items policy, recommended strategies; idle-game math (Kongregate, GDC Pecorella). NOT yet validated: guardian `policy` on a real game and the keep criterion (sim catches a real defect in the trial tycoon) -> T6.
 T3 S3 Blender spike: one prop through bpy -> FBX -> Studio, measured - pending
 T4 S4 library: define the piece contract and extract ONE piece from tycoon-mini as the pilot (checkpoints) - pending
 T5 playtest bot: resume driver (odd/tasks/playtest-bot.md Handoff) - pending, deferred by the user
