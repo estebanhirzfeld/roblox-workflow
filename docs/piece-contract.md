@@ -8,7 +8,7 @@ pieces/<piece-name>/
   PIECE.md            contract: what it does, API, remotes, attributes/tags, config keys, dependencies
   src/                Luau files with the Rojo layout the starter already uses (shared/server/client/build)
   tests/              Lune specs for pure logic (run offline) + optional Rehearse spec for real input
-  config.example.json every tunable value with its default (the game overrides, never edits code)
+  src/shared/<Piece>Config.luau  every tunable value with its default (the game overrides it, never edits logic)
   VERIFIED.md         evidence: commit, date, check.sh result, lune result, guardian sign (if guarded), known gaps
 ```
 
@@ -22,6 +22,7 @@ pieces/<piece-name>/
 7. **Known gaps**: what is not verified.
 
 ## Verification bar (all required before a piece enters the library)
+- `sh tools/check-piece.sh <name>` (starter): copies the starter plus the piece to a throwaway game, runs `tools/check.sh` and the piece specs. Must end `PIECE_OK`.
 - `bash tools/check.sh` ends `CHECK_OK` in a game that contains the piece.
 - `lune run tests` passes, with real-input and hostile cases (non-number values, held jump, fast or airborne crossing, skipped step).
 - Guarded: guardian `sign` on the exact commit, written by anyone; reachability proven by `grep` of call sites.
