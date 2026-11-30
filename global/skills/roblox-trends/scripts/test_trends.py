@@ -5,6 +5,8 @@ import sys
 import tempfile
 import unittest
 
+sys.dont_write_bytecode = True  # python -I ignores PYTHONDONTWRITEBYTECODE; keep the repo free of .pyc
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect  # noqa: E402
 import collect_http  # noqa: E402
@@ -204,7 +206,7 @@ class IsolatedRunTests(unittest.TestCase):
 
         here = os.path.dirname(os.path.abspath(__file__))
         for script in ("collect.py", "collect_http.py", "collect_youtube.py", "report.py", "report_youtube.py"):
-            r = subprocess.run([sys.executable, "-I", os.path.join(here, script), "--help"], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, "-B", "-I", os.path.join(here, script), "--help"], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, f"{script}: {r.stderr[-300:]}")
 
 
