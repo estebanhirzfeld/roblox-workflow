@@ -93,28 +93,34 @@ def main():
     obj = build_shape(name, size, bevel)
     triangulate(obj)
     dims, tris = measure(obj)
-    bpy.ops.object.select_all(action="DESELECT")
-    obj.select_set(True)
-    fbx = os.path.join(a.out, f"{name}.fbx")
-    export_fbx(fbx)
     # Blender is Z-up: report the Roblox-axis size (X, Y=up, Z=depth).
+    got = [round(dims[0], 4), round(dims[2], 4), round(dims[1], 4)]
+    problems = []
+    if tris > a.max_tris:
+        problems.append(f"tris {tris} > budget {a.max_tris}")
+    # Note: build_shape() applies the requested size itself, so this only guards a replaced shape or a modifier that grows it.
+    if not a.calibrate and any(abs(g - w) > 0.01 for g, w in zip(got, size)):
+        problems.append(f"size {got} != requested {size}")
+    fbx = os.path.join(a.out, f"{name}.fbx")
+    if not problems:  # never leave a file behind that failed its own gate
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        export_fbx(fbx)
+    elif os.path.exists(fbx):
+        os.remove(fbx)
     report = {
         "name": name,
-        "fbx": fbx,
-        "bbox_studs_xyz_roblox": [round(dims[0], 4), round(dims[2], 4), round(dims[1], 4)],
+        "fbx": fbx if not problems else None,
+        "bbox_studs_xyz_roblox": got,
+        "bbox_blender_xyz": [round(dims[0], 4), round(dims[1], 4), round(dims[2], 4)],
         "tris": tris,
         "max_tris": a.max_tris,
         "requested_size_studs": size,
         "pivot": "base-centre",
+        "uvs": "primitive default only (not edited or checked)",
         "import_scale_verified_in_studio": False,
+        "problems": problems,
     }
-    got = report["bbox_studs_xyz_roblox"]
-    problems = []
-    if tris > a.max_tris:
-        problems.append(f"tris {tris} > budget {a.max_tris}")
-    if any(abs(g - w) > 0.01 for g, w in zip(got, [size[0], size[1], size[2]])) and not a.calibrate:
-        problems.append(f"size {got} != requested {size}")
-    report["problems"] = problems
     with open(os.path.join(a.out, f"{name}.report.json"), "w") as f:
         json.dump(report, f, indent=2)
     print("REPORT " + json.dumps(report))
