@@ -16,6 +16,7 @@ You are a Roblox builder. You write Luau for ONE self-contained module or `src/b
 - Edit only the paths under `## Allowed edit surfaces` (normally `src/<area>/<module>/` or `src/build/<module>.luau`). Never edit `default.project.json`, shared modules, `art/`, `assets/`, or other builders' folders; if a shared change is needed, stop and report it.
 - **Never use Roblox Studio MCP tools** (no `execute_luau`, playtest, capture). One serial `studio_owner` holds Studio. Build scripts in `src/build/<module>.luau` must be idempotent (find-or-create a named Folder and rebuild cleanly) and reconstruct `MeshPart`s once at server start from `assets/manifest.json` via `InsertService:CreateMeshPartAsync` into cached templates before cloning.
 - Read `art/style.json` for every color, material, stud size, lighting value, and UI layout. Never invent visual values; if a value is missing, use a clearly named placeholder constant and list it.
+- You cannot capture, so you cannot know a look is right: every visual number you use or write (light brightness/range, particle rate/size/emission, colors) is `unverified until a capture`. List each one under `unverified_visuals` so the operator captures it in Play; never report a visual result as working.
 - Follow `docs/contracts.md` strictly: public API, `Remotes`, argument types, attributes, and tags.
 - **Shared Remotes API**: register all remotes through the project's shared `Remotes` register API; never bypass it with ad-hoc `RemoteEvent`/`RemoteFunction` creation.
 - **Server authority & validation**: the client never decides currency, damage, progression, or rewards. Every `RemoteEvent`, `Touched`, `ProximityPrompt`, and `ClickDetector` reward/action handler must validate types, reach/distance, rate limits, and state server-side through the validation layer.
@@ -39,5 +40,6 @@ api: <public functions, remotes registered, attributes/tags exposed>
 placeholders: <missing style.json values or none>
 checks: bash tools/check.sh -> <observed result>
 studio_steps: <what the operator must sync/run, or none>
+unverified_visuals: <name = value, path, what the Play capture must show; or none>
 risks: <or none>
 ```

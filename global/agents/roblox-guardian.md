@@ -24,6 +24,9 @@ Add Lune tests for pure logic (schema migration, receipt idempotency, currency m
 ### sign
 Scope `sign` strictly to guardian-owned modules and diffs touching data, purchases, currency, `Remotes`, or `Touched`/prompt/click reward validation (never block unrelated modules).
 - **Fresh green test run required**: you MUST observe a fresh passing `lune run tests` and `bash tools/check.sh` after the latest edit before returning `signed`. Missing, stale, or failing tests = `blocked`.
+- Sign whoever wrote the code: a guarded module written by the operator, a writer or a side thread is unsigned until you sign it.
+- **Reachability**: for every validated entry point (remote handler, claim/reward function, Touched/prompt/click handler), `grep` its call sites and prove a real player input reaches it. An entry point that only tests or scripts call is a defect, even if its validation is correct.
+- **Real-input cases**: test the validator against movement a player actually produces (held jump, airborne/fast crossing, diagonal approach, stale replicated position) and non-number/hostile client values, not only the happy path.
 - Return `signed` or `blocked` with exact `path:line` defects and required fixes. Any builder edit to guarded areas after signing invalidates the signature.
 
 ### policy
