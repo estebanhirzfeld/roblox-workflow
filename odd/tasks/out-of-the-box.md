@@ -1,0 +1,31 @@
+# Out-of-the-box capabilities for the Roblox workflow
+Goal (user, L1): get what Metain promises (not what it is): a prompt gives a playable slice in minutes that really works with players, then iterate. Our edge is correctness and fun, not generation speed. Four capabilities, each with keep/discard criteria decided BEFORE building, then one trial game (a REAL tycoon) to keep or drop each.
+Related: odd/tasks/playtest-bot.md (Rehearse spike, paused), odd/tasks/roblox-workflow-v3-1.md.
+
+## Specs
+S1 Monetization + economy: "mercado y marketing tiene que ver mas tambien en como se disena el juego para la rentabilidad, piensa y propone mecanismos de recompensas, puntos de dolor y demas para anadir compras en robux dentro del juego".
+- Deliver a skill `roblox-economy-monetization`: sources/sinks templates, reward loops, friction points, purchase placements in the loop, reference price tiers.
+- Fair-design line (agent proposal, to be confirmed by the human): sell time, convenience and cosmetics; free path always playable; no blocked progress, no fake urgency, no paid random items without disclosed odds (guardian `policy` reviews).
+- Deterministic economy simulation (Lune, no physics, no Studio): "how many minutes until a free player reaches upgrade N" as a test with exact numbers.
+- Keep if: the simulation catches a real balance defect in the trial tycoon (a dead end, an unreachable upgrade, runaway inflation) AND guardian `policy` returns `clear`.
+S2 Game-design lenses: knowledge for the critic and the fun verdict (MDA, game feel, difficulty curves, first-minute and session arc). Not a new skill: a reference file the critic reads.
+- Keep if: the critic's verdict on the trial game cites at least one lens-based finding the human agrees with.
+S3 Blender headless: scripts `blender -b --python` (bpy) producing meshes at exact stud scale with a triangle budget, UVs, FBX export and an `assets/manifest.json` entry. Blender.app exists at /Applications/Blender.app.
+- Keep if: one prop is generated, imported to Studio at the right scale (measured, not eyeballed) and under budget, in under 10 minutes of operator time; discard if the import loses scale/MeshId the way `generate_mesh` did.
+S4 Verified systems library (the Metain-like part): pieces (coin collector, shop, data save, rounds, checkpoints, tycoon droppers) each guardian-signed with a Rehearse or Lune spec, assembled and configured from a prompt.
+- Keep if: the trial tycoon assembles >= 2 library pieces in less operator time than writing them, with every piece's spec passing.
+S5 Determinism rule for any bot or test: "siempre y cuando sea determinista, si tiene que ir sacando screnshots controlado por un agente, no sirve, para eso que lo haga un humano". No screenshot loops or model decisions inside a run; screenshots/fun/look verdicts are human.
+S6 Trial: "hacer una prueba para ver que se queda y que se descarta": a real tycoon (data, purchases, rejoin) exercising S1-S4 and the paused bot.
+
+## Tasks
+T1 S2 lenses reference file (global/skills/roblox-gentle-pipeline/references/) + critic reads it - pending
+T2 S1 research (Roblox monetization policy and design) + skill draft + Lune economy sim template - pending
+T3 S3 Blender spike: one prop through bpy -> FBX -> Studio, measured - pending
+T4 S4 library: define the piece contract and extract ONE piece from tycoon-mini as the pilot (checkpoints) - pending
+T5 playtest bot: resume driver (odd/tasks/playtest-bot.md Handoff) - pending, deferred by the user
+T6 S6 trial tycoon with keep/discard report - pending (needs T1-T4)
+
+## Log
+L1 (user, 2026-11-30): "la idea con este workflow es conseguir lo que promete Metain (lo que promete no lo que es) como lo ves?"
+L2 (user): "queda para desp, me interesa lo otro" -> asked which; answer "todo" (all four capabilities).
+L3 (user, earlier): quoted in S1 and S5.
