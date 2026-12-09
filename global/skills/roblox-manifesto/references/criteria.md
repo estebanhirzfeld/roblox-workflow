@@ -11,12 +11,13 @@ local tweenInfo = TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirectio
 local function animateScale(target)
 	TweenService:Create(uiScale, tweenInfo, {Scale = target}):Play()
 end
-button.MouseEnter:Connect(function() soundHover:Play() animateScale(1.1) end)
-button.MouseLeave:Connect(function() animateScale(1.0) end)
+local hovering = false
+button.MouseEnter:Connect(function() hovering = true soundHover:Play() animateScale(1.1) end)
+button.MouseLeave:Connect(function() hovering = false animateScale(1.0) end)
 button.MouseButton1Down:Connect(function() soundClick:Play() animateScale(0.95) end)
-button.MouseButton1Up:Connect(function() soundClick:Play() animateScale(1.1) end)
+button.MouseButton1Up:Connect(function() animateScale(hovering and 1.1 or 1.0) end) -- click sound plays once, on Down
 ```
-Note: `MouseEnter`/`MouseLeave` do not fire on touch; on phone rely on press/release (the 2-aspect-ratio phone gate covers it). The click handler must only request an action; the server validates it.
+Correction to the source script (it replayed the click on release and left tapped buttons at 1.1 on phones): `hovering` releases to 1.0 when the pointer is not over the button. `MouseEnter`/`MouseLeave` do not fire on touch; on phone rely on press/release (the 2-aspect-ratio phone gate covers it). The click handler must only request an action; the server validates it.
 
 ## Source heuristics (unsourced; never gates)
 - ~99% of single-player experiences fail.

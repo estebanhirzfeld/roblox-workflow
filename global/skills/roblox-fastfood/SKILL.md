@@ -7,7 +7,7 @@ description: "Trigger: run or plan a Roblox game with the fastfood line (6 time-
 
 Fast, polished, multi-agent. Ship a playable slice per station; "done beats perfect" everywhere EXCEPT player data, purchases and remote/input validation. Genre-neutral: game facts live in the game repo (`docs/contracts.md`), never here.
 
-Load: `roblox-manifesto` (stations 0, 2, 4 and the critic), `roblox-trends` (0), `roblox-economy-monetization` (0, 1), `roblox-polish` (2), `roblox-launch` (4, 5) when they exist; `references/design-lenses.md` frames the fun verdict.
+Load: `roblox-manifesto` (stations 0, 2, 4 and the critic), `roblox-trends` (0), `roblox-economy-monetization` (0, 1), `roblox-polish` (2), `roblox-launch` (1 for AnalyticsService instrumentation, 4, 5) when they exist (until roblox-launch exists, station 1 instruments the station-5 events by hand with `AnalyticsService` funnel/custom events listed in the contract); `references/design-lenses.md` frames the fun verdict.
 
 ## The line
 
@@ -86,7 +86,7 @@ Default: Parts/WedgeParts/CSG + built-in Materials/MaterialVariants. No upload s
 | 0 | orchestrator (+ `roblox-trends`) |
 | 1 | builders, pinned writer, guardian `write` |
 | 2 | builders, art director (`critique`), asset artist (hand-off) |
-| 3 | operator, critic, guardian `policy` + `sign` |
+| 3 | operator, critic, guardian `policy` + exploit review (R5 g) + `sign` |
 | 4 | art director (`assets`), human publish OK |
 | 5 | orchestrator + human |
 

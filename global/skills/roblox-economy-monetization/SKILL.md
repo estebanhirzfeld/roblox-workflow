@@ -8,7 +8,7 @@ description: Trigger: designing a Roblox game economy, progression curve, reward
 Pairs with `roblox-fastfood` (stations 0, 1 and 3), `~/.agents/skills/roblox-fastfood/references/design-lenses.md` lens 7, and the guardian `policy` mode. The human decides the stance, what is sold and its price; this skill proposes and tests.
 
 ## Principle and stance
-Revenue comes from players who enjoy the loop and want it smoother, faster, more expressive or more competitive. The **human chooses a stance per game** and records it in `docs/contracts.md` (`monetization stance: fair | aggressive`). Ask once at stage 1 if it is missing; never infer it.
+Revenue comes from players who enjoy the loop and want it smoother, faster, more expressive or more competitive. The **human chooses a stance per game** and records it in `docs/contracts.md` (`monetization stance: fair | aggressive`). Ask once at fastfood station 0 (Order) if it is missing; never infer it.
 - **Platform rules** (below) apply in BOTH stances: they are Roblox requirements or restrictions, not taste.
 - **fair**: sell time, convenience and expression only; no paid random items; no purchase can hurt another player's progress.
 - **aggressive**: also allows paid random items (with the mandatory disclosure), contextual skip offers, short overcharge boosts, and paid interference with other players that has free counterplay. It is a conversion-first design: expect more revenue per payer AND more downvotes, churn and moderation risk. State that trade-off to the human; do not hide it.
