@@ -13,7 +13,7 @@ Roles: builders edit code/build scripts on their `## Allowed edit surfaces` (R7)
 - Capture in **Play**, never Edit (Edit proves nothing about look). Place captures in `artifacts/<slice>/polish/`, named `<item>-before.png` / `<item>-after.png`.
 - Space captures with `bash sleep` (codemode has no timers). Reject magenta/blank/partial frames and retry.
 - Item = `pass | fail | unverified`; an unverified item is reported, never assumed. 2 fix passes max per station (R1), then ask the human: ship / continue / cut.
-- One batch at a time for lighting/post (before/after timed captures); no effect stacking. Start from a preset in `roblox-world` `references/lighting-presets.md` (e.g. Cartoon pop).
+- One batch at a time for lighting/post (before/after timed captures); no effect stacking. Start from a `roblox-world` lighting preset (e.g. Cartoon pop).
 
 ## Checklist
 
