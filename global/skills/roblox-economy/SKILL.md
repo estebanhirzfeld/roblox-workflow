@@ -5,10 +5,10 @@ description: Trigger: designing a Roblox game economy, progression curve, reward
 
 # Roblox economy and monetization (design first, simulate before building)
 
-Pairs with `roblox-fastfood` (stations 0, 1 and 3), the design lenses of `roblox-fastfood` (lens 7), and the guardian `policy` mode. The human decides the stance, what is sold and its price; this skill proposes and tests.
+Pairs with `roblox-fastfood` (Order, Assembly and Control stations), the design lenses of `roblox-fastfood` (lens 7), and the guardian `policy` mode. The human decides the stance, what is sold and its price; this skill proposes and tests.
 
 ## Principle and stance
-Revenue comes from players who enjoy the loop and want it smoother, faster, more expressive or more competitive. The **human chooses a stance per game** and records it in `docs/contracts.md` (`monetization stance: fair | aggressive`). Ask once at fastfood station 0 (Order) if it is missing; never infer it.
+Revenue comes from players who enjoy the loop and want it smoother, faster, more expressive or more competitive. The **human chooses a stance per game** and records it in `docs/contracts.md` (`monetization stance: fair | aggressive`). Ask once at fastfood station Order if it is missing; never infer it.
 - **Platform rules** (below) apply in BOTH stances: they are Roblox requirements or restrictions, not taste.
 - **fair**: sell time, convenience and expression only; no paid random items; no purchase can hurt another player's progress.
 - **aggressive**: also allows paid random items (with the mandatory disclosure), contextual skip offers, short overcharge boosts, and paid interference with other players that has free counterplay. It is a conversion-first design: expect more revenue per payer AND more downvotes, churn and moderation risk. State that trade-off to the human; do not hide it.
@@ -38,11 +38,11 @@ Short goal (this minute), mid goal (this session), long goal (this week). Daily/
 
 ## Platform rules (both stances; guardian `policy` enforces)
 - **Paid random items** (anything bought with Robux, directly or through paid currency such as gems or spin tickets, that yields a random outcome, including luck boosts and pity systems): list every outcome with its exact odds as percentages summing to 100% **before purchase** (a clickable details view when there are many; a lone (i) icon is not enough); update the odds per player when an outcome can be won only once; show boost effects numerically and update the odds while they are active; call `PolicyService:GetPolicyInfoForPlayerAsync` and honor `ArePaidRandomItemsRestricted` (provide an unpaid earnable path, a disclosed fixed order, a direct priced purchase, or hide or block it) and `IsPaidItemTradingAllowed`.
-- **No fake scarcity**: never claim "almost out of stock" or "limited time" if untrue; no countdown that restarts; discounts must be real, not permanent, not lasting only seconds.
-- **Copy toward minors**: Roblox asks to avoid pushy language; use "View Item", "See Price", "Open Shop", never "LAST CHANCE, ACT NOW" or "BUY BEFORE IT'S GONE".
+- **Claims must be true** (deceptive content used to drive monetization is prohibited): never claim "almost out of stock" or "limited time" if untrue; a countdown reflects a real end (server time or data); a discount is a real discount. FOMO wording from `roblox-manifesto` is allowed when the claim is true. Source: `roblox-policy`.
 - Purchases are guardian-owned code: one idempotent `ProcessReceipt` backed by a persisted ledger, the grant saved before `PurchaseGranted`, no client-decided prices or grants, prices shown before every prompt.
 
 ## Fair-stance rules (taste; optional in aggressive)
+- Stance notes, not verified Roblox prohibitions (guardian reports them as `notes`, never blockers): restarting countdowns, pushy copy toward minors (prefer "View Item", "See Price", "Open Shop" over "LAST CHANCE, ACT NOW"), permanent or seconds-long discounts.
 - No progress, area or required item locked behind payment with no free path.
 - No paid random items; no product that harms another player's progress or income.
 - Appointment mechanics and timers that can be bought off are unpopular; a wait must be finishable by playing.
