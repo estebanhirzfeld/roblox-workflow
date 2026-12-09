@@ -53,7 +53,7 @@ Pass = (sync alive OR the project's build was re-run) AND one recently changed f
 - `save_place` = Ctrl+S: new version for Roblox-opened places, file write for local `.rbxl/.rbxlx`. Statuses: Saved, NotNeeded, NeedsUserAction (never saved: the human saves once), Busy (playtest running), Failed. Do not call after every edit (one version-history entry each); never publish.
 - MCP Permissions (per user, per game; Assistant > ... > Settings > MCP Permissions, or the MCP button in Studio): gate Open Cloud scopes (`open_cloud_invoke`, no API key), upload folders, DataStore/MemoryStore from `execute_luau`, HTTP allow list. Only the human can enable them. Ask before anything touching money, players, secrets or publishing; never work around a permission that is off. Open Cloud needs a published game. DataStore/MemoryStore calls from `execute_luau` also need Game Settings > Security > Enable Studio Access to API Services.
 - Inserted Creator Store assets can contain backdoor scripts: inspect (`search_game_tree` + `script_read`) and remove unexpected scripts; sandbox third-party models.
-- `submit_feedback` may be sent without asking, but tell the user each time; never include code or personal data.
+- `submit_feedback` sends content to Roblox: show the user the exact text and get explicit confirmation before each send; never include code or personal data.
 - Do not close windows or signal Studio processes; the human or orchestrator owns that.
 
 ## Hand-off to the asset artist (R2) [workflow]

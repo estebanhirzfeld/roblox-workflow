@@ -20,4 +20,4 @@ The video names colors, not numbers; the RGB values below are our translation.
 
 Look for: saturated greens and blues, warm highlights, no washed-out grey haze (compare with the "before" look: flat, desaturated, foggy). Reject if highlights burn out or the HUD loses contrast on phone.
 
-Fits: S9 primitive-first maps; station 2 (Polish) lighting pass; gate 5 visual bar (advisory).
+Fits: S9 primitive-first maps; station 2 (Polish) lighting pass; visual bar (advisory, R4).

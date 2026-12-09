@@ -21,7 +21,7 @@ installer() {
 		[ -n "$bak" ] && [ -f "$bak/skills/$s/SKILL.md" ] || { echo "no backup of $s"; fail=1; }
 	done
 	[ "$(cat "$h/.agents/skills/some-other-skill/SKILL.md")" = some-other-skill ] || { echo "unrelated skill touched"; fail=1; }
-	[ ! -e "$bak/skills/some-other-skill" ] || { echo "unrelated skill backed up"; fail=1; }
+	[ -n "$bak" ] && [ ! -e "$bak/skills/some-other-skill" ] || { echo "unrelated skill backed up"; fail=1; }
 	rm -rf "$h"; return $fail
 }
 run "installer (fresh HOME, retirement + backup)" installer

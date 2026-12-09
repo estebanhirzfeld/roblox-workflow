@@ -20,7 +20,7 @@ Server = authority (runs Scripts, owns DataStores). Each client renders and read
 | `StarterPlayer.StarterPlayerScripts` / `StarterCharacterScripts` / `StarterGui` | copied per player (LocalScripts, or client-RunContext Scripts); `StarterGui` ScreenGuis honor `ResetOnSpawn` |
 | `Workspace` | the 3D world; do not attach scripts to world parts |
 
-`Script.RunContext`: `Legacy` (default: server Script, runs only in server containers), `Server`, `Client`. Docs recommend: one `Script` RunContext=Client in `ReplicatedStorage`, one RunContext=Server in `ServerScriptService`, everything else ModuleScripts each exposing `start()`; shared code in `ReplicatedStorage` modules. Place scripts in Starter containers run as a copy (original AND copy for a Client script), so avoid that.
+`Script.RunContext`: `Legacy` (default: server Script, runs only in server containers), `Server`, `Client`. Docs recommend: one `Script` RunContext=Client in `ReplicatedStorage`, one RunContext=Server in `ServerScriptService`, everything else ModuleScripts each exposing `start()`; shared code in `ReplicatedStorage` modules. A `Script` with RunContext=Client placed in a Starter container runs twice, from the original location and from the per-player cloned copy, so keep RunContext scripts outside Starter containers (e.g. `ReplicatedStorage`).
 
 ## Layout (do not assume Rojo)
 Logical layout is the same whatever builds the place:

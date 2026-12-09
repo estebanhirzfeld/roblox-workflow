@@ -35,6 +35,10 @@ local buckets: { [string]: { [number]: { tokens: number, last: number } } } = {}
 
 local function allow(name: string, userId: number, capacity: number, window: number): boolean
 	local per = buckets[name]
+	if not per then
+		per = {}
+		buckets[name] = per
+	end
 	local now = time()
 	local b = per[userId]
 	if not b then
@@ -47,6 +51,8 @@ local function allow(name: string, userId: number, capacity: number, window: num
 	b.tokens -= 1
 	return true
 end
+
+Remotes.allow = allow -- other server code (prompts, click handlers) shares the same buckets
 
 function Remotes.define(name: string, check: Check, capacity: number, window: number, handler: (Player, ...any) -> ())
 	local remote = Instance.new("RemoteEvent")
@@ -78,6 +84,7 @@ Alive character and humanoid health, player owns the thing, enough resources, di
 ```luau
 --!strict
 -- Reward on a ProximityPrompt: re-derive everything on the server.
+local Remotes = require(game:GetService("ServerScriptService").Remotes)
 local MAX_DISTANCE = 12 -- studs: prompt range + latency margin; tune per prompt
 prompt.Triggered:Connect(function(player: Player)
 	if not prompt.Enabled then return end                       -- server-side intent
@@ -85,7 +92,7 @@ prompt.Triggered:Connect(function(player: Player)
 	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if not root or not hum or hum.Health <= 0 then return end   -- alive, character exists
 	if (root.Position - prompt.Parent.Position).Magnitude > MAX_DISTANCE then return end
-	if not allow("claim", player.UserId, 1, 2) then return end  -- rate / min interaction time
+	if not Remotes.allow("claim", player.UserId, 1, 2) then return end  -- rate / min interaction time
 	claim(player)                                               -- atomic claim below
 end)
 ```

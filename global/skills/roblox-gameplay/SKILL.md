@@ -43,7 +43,7 @@ States such as `Intermission -> Running -> Results`, one server-side owner, stat
 - **Network ownership**: the server auto-assigns unanchored parts to a nearby client, which can then manipulate them (exploit). Server-side `part:SetNetworkOwner(nil)` for gameplay-critical objects; `SetNetworkOwner(player)` for a driven vehicle; anchored parts are always server-owned; do not flip every frame [9].
 
 ## Gate f (2-3 clients)
-Operator runs `Test > Clients and Servers` with 2-3 clients: each client sees consistent state, rewards go to the right player, leaving mid-round leaves no stuck state. Evidence per R6.
+Operator runs `Test > Server & Clients` with 2-3 clients: each client sees consistent state, rewards go to the right player, leaving mid-round leaves no stuck state. Evidence per R6.
 
 ## Sources
 1. https://create.roblox.com/docs/scripting/security/client-server-boundary (validate everything, rate limiting)

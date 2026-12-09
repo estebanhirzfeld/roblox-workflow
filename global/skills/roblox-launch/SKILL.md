@@ -38,8 +38,10 @@ Report template (human fills values, agent writes the rest):
 ```
 Game / version / publish date:   Window (from-to):   Thresholds source: contract
 | Metric | Threshold | Value (human-read) | Source page |
-| D1 | | | Retention |   | D7 | | | Retention |
-| Avg session time | | | Engagement |   | First-minute funnel drop | | | Funnel |
+| D1 | | | Retention |
+| D7 | | | Retention |
+| Avg session time | | | Engagement |
+| First-minute funnel drop | | | Funnel |
 | Qualified play-through rate (per thumbnail) | | | Acquisition/Thumbnails |
 Observations (facts only):   Decision: kill | iterate (name the change) | scale (name the spend)
 ```

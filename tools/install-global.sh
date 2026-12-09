@@ -11,8 +11,9 @@ mkdir -p "$BAK/skills" "$BAK/agents" "$SKILLS" "$AGENT_DIR" "$HOME/.local/bin"
 OWN=""
 for d in global/skills/*/; do OWN="$OWN $(basename "$d")"; done
 for s in $OWN; do
-	[ -d "$SKILLS/$s" ] && cp -R "$SKILLS/$s" "$BAK/skills/$s"
-	rm -rf "$SKILLS/$s"
+	if [ -d "$SKILLS/$s" ]; then
+		cp -R "$SKILLS/$s" "$BAK/skills/$s" && rm -rf "$SKILLS/$s" || { echo "backup of $s failed; aborting" >&2; exit 1; }
+	fi
 	cp -R "global/skills/$s" "$SKILLS/$s"
 	find "$SKILLS/$s" -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
 done
@@ -22,8 +23,7 @@ for d in "$SKILLS"/scenario-roblox-*; do [ -d "$d" ] && RETIRED="$RETIRED $(base
 REMOVED=""
 for s in $RETIRED; do
 	if [ -d "$SKILLS/$s" ]; then
-		cp -R "$SKILLS/$s" "$BAK/skills/$s"
-		rm -rf "$SKILLS/$s"
+		cp -R "$SKILLS/$s" "$BAK/skills/$s" && rm -rf "$SKILLS/$s" || { echo "backup of $s failed; aborting" >&2; exit 1; }
 		REMOVED="$REMOVED $s"
 	fi
 done

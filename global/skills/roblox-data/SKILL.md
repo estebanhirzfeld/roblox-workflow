@@ -9,7 +9,7 @@ Guardian-owned. Per fastfood R3, data and purchase code needs guardian `sign` on
 
 ## Prerequisites (do first)
 - DataStore calls fail in an unpublished place and in Studio without API access. Publish a PRIVATE test place, enable File > Experience Settings > Security > "Enable Studio Access to API Services", and create placeholder products at station 0/1.
-- Studio with API access writes LIVE keys. Never enable it on a live game; use a separate test experience, or `ProfileStore.Mock` under `RunService:IsStudio()`.
+- Studio with API access writes LIVE keys. Never enable it on a live game; use a separate test experience, or `store.Mock` (the mock variant of the store returned by `ProfileStore.New`, no DataStore writes) under `RunService:IsStudio()`.
 - Data services are server-only.
 
 ## Rules
