@@ -31,6 +31,7 @@ T4 S8: profile drift: human paste block + docs/profile-roblox.md update. Route: 
 T5 S6: starter pieces menu (currency, save, daily reward, juicy button, tutorial arrow) to the piece-contract bar. Route: workers + guardian. Commit: -
 T6 S7: compare Rojo vs Python build on Ice Cream Chaos. Route: explore + human. Commit: -
 T8 S9,L5: Forma spike vs Blender headless: same keep bar as out-of-the-box S3 (prop imported in Studio within 2% of reported size, < 10 min operator time) plus driven by a cheap model (Haiku-class) through Forma's MCP; keep -> replaces templates/blender, discard -> Blender stays. Route: worker + human Studio import. Commit: -
+T9 L7: "reason in a richer domain, then translate" spike. (a) UI: mock in HTML/CSS (gentle-design) -> Roblox UI via a mapping table (flex->UIListLayout/UIFlexItem, border-radius->UICorner, border->UIStroke, gradient->UIGradient, padding->UIPadding; no box-shadow/grid: 9-slice images, UIGridLayout); keep if the Play capture matches the mock on both phone ratios in fewer fix passes than writing Roblox UI directly. (b) 3D: three.js only as a cheap browser blockout preview of layout/CFrame math, never for look (Roblox has no custom shaders; lighting differs); keep only if it saves Studio operator time. (c) Logic: roblox-ts (TypeScript->Luau compiler) evaluated inside T6. Route: worker + human verdict. Commit: -
 T7 S4: adopt Ice Cream Chaos (contract, gates, project skills replaced). Route: later. Commit: -
 
 ## Log
@@ -40,3 +41,4 @@ L3 (user): "defini con un j-day" for the design and the old pipeline. Judgment D
 L4 (user): "Perfecto, hace todo". Branch feat/fastfood created from feat/v3-1-evidence (pre-existing uncommitted change in odd/tasks/tycoon-trial.md left untouched, not ours).
 L5 (user): "creo que usar Forma en lugar de blender ahorra costos y capaz hasta un haiku podria hacerlo" -> T8 spike.
 L6 Native review of T1 (base 4d4530c..f5f12b0) approved, lineage review-7503e42b404efa12; advisory R2-001/R2-002/R3-001/R3-003/R3-005 fixed in a follow-up commit; R3-002 (critic gate numbering) -> T3; R3-004 (installer retirement block untested) -> T2 scripts.
+L7 (user): "tambien evaluar un poco que cosas estan mas pulidas para \"razonar\" y desp traducir, me refiero a cosas como pensar en threejs y desp traducirlo a roblox o pensar en figma y css y desp hacer interfaces, etc nose si tiene sentido pero es algo que vi" -> T9 spike.
