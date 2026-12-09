@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.." || exit 1
 run() { name="$1"; shift; printf '%s ... ' "$name"; if out="$("$@" 2>&1)"; then echo ok; else echo FAIL; echo "$out" | tail -8; echo "ALL_FAIL $name"; exit 1; fi; }
 run "check-global" sh tools/check-global.sh
 run "installer syntax" sh -n tools/install-global.sh
+run "new-game syntax" sh -n tools/new-game.sh
 run "trends tests" python3 -B -I global/skills/roblox-trends/scripts/test_trends.py
 sim() { d="$(mktemp -d)"; cp global/skills/roblox-economy/templates/economy-sim.luau "$d/"; (cd "$d" && lune run economy-sim); r=$?; rm -rf "$d"; return $r; }
 run "economy sim (sample passes)" sim
@@ -25,6 +26,30 @@ installer() {
 	rm -rf "$h"; return $fail
 }
 run "installer (fresh HOME, retirement + backup)" installer
+newgame() {
+	ROOT="$(pwd)"; h="$(mktemp -d)"; starter="$h/starter"; work="$h/work"; fail=0
+	mkdir -p "$starter/tools" "$work"
+	printf '#!/bin/sh\nexit 0\n' > "$starter/tools/check.sh"; chmod +x "$starter/tools/check.sh"
+	echo starter > "$starter/README.md"; echo '*.log' > "$starter/.gitignore"
+	git -C "$starter" init -q -b main && git -C "$starter" add -A && git -C "$starter" -c user.name=t -c user.email=t@t commit -qm starter
+	export HOME="$h" GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+	# --here --local: the game must land in the current folder, on a fresh git repo, and keep hidden files alone
+	mkdir -p "$work/.atl"
+	(cd "$work" && ROBLOX_STARTER_LOCAL="$starter" sh "$ROOT/tools/new-game.sh" my-game --here --local >"$h/o1.txt" 2>&1) || { cat "$h/o1.txt"; fail=1; }
+	[ -x "$work/tools/check.sh" ] || { echo "no starter files in --here target"; fail=1; }
+	[ -d "$work/.git" ] || { echo "no git repo after --local"; fail=1; }
+	[ -d "$work/.atl" ] || { echo "hidden folder clobbered"; fail=1; }
+	[ "$(git -C "$work" log -1 --format=%s)" = "chore: start my-game from roblox-starter $(git -C "$starter" rev-parse --short HEAD)" ] || { echo "wrong first commit"; fail=1; }
+	# a second run in the same folder must refuse (already a repo)
+	(cd "$work" && ROBLOX_STARTER_LOCAL="$starter" sh "$ROOT/tools/new-game.sh" my-game --here --local >"$h/o2.txt" 2>&1) && { echo "accepted a non-empty --here folder"; fail=1; }
+	# a visible file must block --here, and nothing may be created
+	mkdir -p "$h/dirty"; echo x > "$h/dirty/notes.txt"
+	(cd "$h/dirty" && ROBLOX_STARTER_LOCAL="$starter" sh "$ROOT/tools/new-game.sh" g2 --here --local >"$h/o3.txt" 2>&1) && { echo "accepted a folder with visible files"; fail=1; }
+	[ ! -e "$h/dirty/.git" ] || { echo "created a repo in a non-empty folder"; fail=1; }
+	unset HOME GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
+	rm -rf "$h"; return $fail
+}
+run "new-game (--here keeps the folder, refuses non-empty)" newgame
 B=/Applications/Blender.app/Contents/MacOS/Blender
 if [ -x "$B" ]; then
 	blender() { o="$(mktemp -d)"; "$B" -b --python global/skills/roblox-fastfood/templates/blender/make_prop.py -- --name T --size 4 3 4 --max-tris 300 --out "$o" >/dev/null 2>&1 && "$B" -b --python global/skills/roblox-fastfood/templates/blender/verify_fbx.py -- "$o/T.fbx" "$o/T.report.json" >/dev/null 2>&1; r=$?; rm -rf "$o"; return $r; }

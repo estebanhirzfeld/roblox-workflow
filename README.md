@@ -48,9 +48,11 @@ Edit the files here, never the installed copies, then re-run the installer.
 In Gentle Shell with the `roblox` profile, say you want to make a Roblox game. The skill asks whether to create a new game from the starter template, asks for the name and the visibility, and runs:
 
 ```sh
-roblox-new-game my-game            # private by default
+roblox-new-game my-game            # private by default, cloned to ~/Desktop/my-game
 roblox-new-game my-game --public
 roblox-new-game my-game --dry-run  # show what would happen
+roblox-new-game my-game --here     # create it in the CURRENT folder: keep this session, no re-open
+roblox-new-game my-game --here --local  # no GitHub: copy the local starter and git init
 ```
 
 Then open Gentle Shell in `~/Desktop/my-game` and continue from station 0 (Order).
@@ -68,6 +70,6 @@ Then open Gentle Shell in `~/Desktop/my-game` and continue from station 0 (Order
 | `docs/piece-contract.md` | What a reusable verified piece is (today zero pieces meet the bar) |
 | `global/skills/roblox-economy/` | Fair monetization rules + deterministic economy simulation |
 | `global/skills/roblox-trends/` | Collectors (Roblox, DevForum, Rolimons, YouTube) and reports; the model only analyzes |
-| `tools/new-game.sh` | Creates a game repo from the starter template and clones it |
+| `tools/new-game.sh` | Creates a game repo from the starter template: clones it, or fills the current folder with `--here`, or copies the local starter with `--local` |
 | `docs/profile-roblox.md` | Paste-ready `roblox` profile and fallbacks (the config file is human-controlled) |
 | `odd/tasks/` | Specs and evidence for each workflow version |
