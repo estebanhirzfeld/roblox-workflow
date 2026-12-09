@@ -1,0 +1,94 @@
+--- proposal.v0.md	2026-12-09 18:32:01
++++ proposal.md	2026-12-09 18:32:49
+@@ -16,6 +16,7 @@
+ - D4. Studio plugins (Archimedes, Context Tools, Lighting Shading, CFS, Moon Animator 2) are a human kit; agents get code equivalents.
+ - D5. Rojo vs the existing Python->.rbxlx build of Ice Cream Chaos is decided LATER (task T6), not now.
+ - D6. Multi-agent is kept (the user wants agents, not a single inline writer).
++- D7. (added after round-1 discovery, user decision) Only OUR skills are installed. The third-party packs (scenario-roblox-*, the 23 Ice-Cream-Chaos project skills, the 9 unversioned design-pack skills) were never reviewed: they become read-only source material. Each of our skills is written by reading the mapped sources and keeping only what is verified against official Roblox documentation.
+ 
+ ## Source material (read these)
+ - Manifestos: /Users/macpro/Desktop/manifiesto-final-juego-viral-roblox.md, /Users/macpro/Desktop/manifiesto-desarrollador-roblox.md, /Users/macpro/Desktop/guia-pulido-juegos-roblox.md, /Users/macpro/Desktop/optimizacion-ctr-miniaturas-roblox.md
+@@ -35,38 +36,69 @@
+ ## Proposed design
+ 
+ ### The line (6 stations, each time-boxed)
++The ORCHESTRATOR is the Studio OPERATOR (vision-capable): the only Studio driver and the only capture/evidence owner unless it explicitly hands Studio to the asset artist (see R2).
++
+ | # | Station | Who | Output |
+ |---|---|---|---|
+ | 0 | Order (Pedido) | orchestrator + roblox-trends | Proven loop + unique twist + 1-page contract (manifesto MVP rule) |
+-| 1 | Assembly (Armado) | builders in parallel + pieces | Playable slice, full core loop |
+-| 2 | Polish (Pulido) | builders + art director | Manifesto checklist: 5 polish fixes, juicy buttons, <=4-word tutorial with chevrons, FOMO/streak, action-reaction (sound+pop+shake) |
+-| 3 | Control | critic (1 pass) + guardian ONLY if data/purchases touched | 4 blocking gates: console clean, loop played by human, phone HUD, first minute clear |
++| 1 | Assembly (Armado) | builders in parallel + verified pieces; guardian `write` for any guarded code not covered by a verified piece | Playable slice, full core loop |
++| 2 | Polish (Pulido) | builders + art director; asset artist (meshes/audio, by Studio hand-off) | Manifesto checklist: 5 polish fixes, juicy buttons, <=4-word tutorial with chevrons, FOMO/streak, action-reaction (sound+pop+shake) |
++| 3 | Control | operator produces evidence; critic (1 pass) judges; guardian ALWAYS runs `policy` + exploit review, and `sign` for guarded code | Evidence on disk + blocking gates (R5) + policy `clear` |
+ | 4 | Storefront (Vitrina) | art director | Icon + thumbnails per CTR checklist (3 promises), publish with human OK |
+ | 5 | Register (Caja) | orchestrator + analytics | D1/D7/playtime/bounce/CTR -> kill / iterate / scale |
+ 
+ ### Fixed line rules
+ - R1. Max 2 fix passes per station, then ship.
+-- R2. One agent drives Studio at a time (no formal lease protocol).
+-- R3. Data and purchase safety is non-negotiable (guardian owns DataStore/ProcessReceipt/currency).
++- R2. Studio has one driver: the operator. The asset artist uses Studio only by explicit hand-off: the operator stops capturing, the asset artist works in Edit mode and returns `studio_state` (mode Edit, AssetStaging clean, save_place ok); the operator verifies it before resuming. No other agent touches Studio. Every station that touches Studio starts with the sync probe (Rojo alive or the project's build re-run, plus one recently changed file confirmed in Studio); on failure STOP, never debug code first.
++- R3. Data and purchase safety is non-negotiable (guardian owns DataStore/ProcessReceipt/currency and the validation layer). Guarded code needs guardian `sign` on the exact commit after a fresh green test run + check; any later edit voids the signature; guarded code written by anyone else counts as UNSIGNED. Unsigned guarded code blocks station 3.
+ - R4. Old gates 3 (perf), 5 (visual bar), 7 (session arc), 8 (feel) become advisory, not blocking.
++- R5. Station 3 blocking gates: (a) console clean, (b) loop played by human, (c) phone HUD in 2 aspect ratios, (d) first minute clear, (e) data persistence + rejoin Verified whenever the game saves anything (streaks/daily rewards included), (f) 2-3 client test whenever >1 player per server, (g) guardian `policy` clear + every remote/Touched/ProximityPrompt/ClickDetector reward handler validated server-side (exploit review), for every game regardless of data. An unverified blocking gate blocks pass.
++- R6. Evidence on disk: the operator writes `artifacts/<slice>/` with console.txt, stats.json, timed captures (t=2/10/30 s) per camera, the 2 phone captures, one labelled contact sheet. Gates are judged only from these files and the human's own report, never from worker prose.
++- R7. Worker safety: parallel builders only on disjoint `## Allowed edit surfaces` declared in the contract; one writer per path. After EVERY worker the parent runs `git status --porcelain`, `git diff --stat` and the project check; an empty or out-of-surface diff is rejected even if the worker says completed. A flash-model failure escalates that task to the pinned writer. Shared/large files and guarded call sites go to the pinned writer.
+ 
+-### Single skill family (~14, versioned in roblox-workflow/global/skills)
+-- Flow: roblox-fastfood (replaces roblox-gentle-pipeline + roblox-exito), roblox-manifesto (criteria + human kit), roblox-launch (thumbnails, publish, metrics), roblox-polish.
+-- Technical (merged from the 3 packs): roblox-luau, roblox-architecture (+tooling+testing), roblox-data (+purchases), roblox-networking (+security), roblox-ui (+input), roblox-gameplay (systems, npc, physics), roblox-world (building, lighting, assets), roblox-performance, roblox-studio-mcp.
+-- Kept: roblox-trends, roblox-economy.
+-- Remaining ~35 skills: content merged, then deleted with backup.
++### Single skill family (17 installed, versioned in roblox-workflow/global/skills)
++- Flow (4): roblox-fastfood (replaces roblox-gentle-pipeline + roblox-exito), roblox-manifesto (criteria + human kit), roblox-launch (thumbnails, publish, metrics/analytics), roblox-polish.
++- Technical (11): roblox-luau, roblox-architecture (+tooling+testing+code review), roblox-data (+purchases/ProcessReceipt), roblox-networking (+security/exploits), roblox-ui (+input), roblox-gameplay (systems, npc, physics), roblox-world (building, lighting, environment, assets), roblox-performance, roblox-studio-mcp, roblox-feel (animation, audio, VFX: ParticleEmitter/Beam/Trail, Audio API), roblox-policy (Community Standards, paid random items/PolicyService/odds, TextService filtering of player text, FOMO/timer limits, store/audio licensing).
++- Kept (2): roblox-trends, roblox-economy (from roblox-economy-monetization).
+ 
++Source map (every existing skill -> destination; per D7 sources are read-only inputs):
++| Source | Destination |
++|---|---|
++| project roblox-analytics-liveops | roblox-launch |
++| project roblox-architecture, scenario-roblox-architecture | roblox-architecture |
++| project roblox-audio, roblox-characters-animation; scenario-roblox-animation, scenario-roblox-vfx-audio; global roblox-animation-audio-feedback | roblox-feel (+ roblox-polish checklist) |
++| project roblox-code-review | roblox-architecture (review checklist) + roblox-networking (exploit checklist) |
++| project roblox-data-stores, scenario-roblox-data | roblox-data |
++| project roblox-game-systems, roblox-npc-ai, roblox-physics; scenario-roblox-gameplay | roblox-gameplay |
++| project roblox-input, roblox-ui; scenario-roblox-ui; global roblox-game-ux | roblox-ui |
++| project roblox-luau, scenario-roblox-luau | roblox-luau |
++| project roblox-monetization, scenario-roblox-monetization | roblox-data (receipts) + roblox-policy (paid random) + roblox-launch (analytics, pricing) |
++| project roblox-networking, roblox-security; scenario-roblox-networking | roblox-networking |
++| project roblox-performance, scenario-roblox-performance | roblox-performance |
++| project roblox-studio-mcp, scenario-roblox-expert | roblox-studio-mcp |
++| project roblox-testing, roblox-tooling; scenario-roblox-tooling | roblox-architecture |
++| project roblox-text-chat; global roblox-policy-compliance | roblox-policy |
++| project roblox-world-building; scenario-roblox-environment, scenario-roblox-assets; global roblox-world-level-design | roblox-world |
++| project roblox-open-cloud, roblox-teleport-matchmaking | deferred: reference only until a game needs them |
++| global roblox-exito, roblox-game-ideas, roblox-genre-patterns | roblox-fastfood (station 0) |
++| global roblox-quest-progression-systems, roblox-retention-monetization | roblox-manifesto (progression/FOMO pillars) + roblox-economy |
++| global roblox-economy-balancing, roblox-economy-monetization | roblox-economy |
++| global roblox-trends | roblox-trends |
++| global roblox-gentle-pipeline | archived (Q1); its design-lenses.md and templates/blender move into roblox-fastfood |
++
++Third-party installs are removed only after our replacement for that topic exists (staged, with backup). The Ice-Cream-Chaos project copies are untouched until T7.
++
+ ### Agents
+-Keep the 5 roles (builder, critic, art-director, guardian, asset-artist) mapped to stations above; guardian on demand only.
++Keep the 5 roles mapped to stations above: builder (1, 2), art director (2, 4), asset artist (2, by hand-off), critic (3), guardian (1 `write`, 3 `policy`+exploit review+`sign`).
+ 
+ ### Tasks
+ - T1 roblox-fastfood skill + manifesto as reference
+-- T2 consolidate skill family, update install-global.sh
++- T2 write our skill family per the source map, update install-global.sh
+ - T3 adjust agents to stations
+ - T4 fix profile drift (F1, F2)
+-- T5 starter pieces menu: currency, save, daily reward, juicy button, tutorial arrow
++- T5 starter pieces menu: currency, save, daily reward, juicy button, tutorial arrow. Each piece must meet the full bar in roblox-workflow/docs/piece-contract.md (check-piece, check, Lune tests with hostile cases, guardian `sign` for guarded pieces, one Studio Play run, restart-safe). An unverified piece is not used at station 1; guarded code is then written by the guardian and signed per R3.
+ - T6 compare Rojo vs Python build (later)
+ - T7 adopt Ice Cream Chaos
+ 
+-## OPEN QUESTION the judges must decide
++## RESOLVED QUESTION (both judges: archive)
+ Q1. What happens to the current 15-stage pipeline: (a) delete it (git history keeps it), or (b) archive it under references/ as a "graduation" path for games that prove traction. Each judge MUST answer this with one SUGGESTION row whose evidence_claim starts with "Q1: delete" or "Q1: archive" and gives the reason.

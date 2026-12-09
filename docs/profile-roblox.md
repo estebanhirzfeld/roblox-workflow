@@ -1,6 +1,6 @@
 # Gentle Shell "roblox" profile (paste-ready)
 
-The profile files are human-controlled: agents cannot read or write them. Paste these blocks yourself.
+Mirror of the live roblox profile (2026-12-09, applied on the user's request). Policy: Claude only (Sonnet by default, Opus where a mistake is expensive: guardian, judge A, review-risk, and the fallbacks); Gemini only for the art director while its quota lasts; no nan models (not available this month).
 
 - Profiles: `~/.gentle-shell/config/gentle-ai/profiles.json` -> `profiles.roblox`
 - Fallbacks: `~/.gentle-shell/config/gentle-ai/profile-fallbacks.json` -> `profiles.roblox`
@@ -11,23 +11,29 @@ Since workflow v3 the `roblox-*` agent files no longer pin `model:` in their fro
 
 ```json
 {
-  "orchestrator":        { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
-  "roblox-art-director": { "model": "antigravity/gemini-4-hydrogen",   "thinking": "high" },
-  "roblox-asset-artist": { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
-  "roblox-builder":      { "model": "nan/glm5.3-flash",                "thinking": "medium" },
-  "roblox-critic":       { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
-  "roblox-guardian":     { "model": "claude-bridge/claude-opus-5-5",   "thinking": "medium" },
-  "claude-sonnet-5-5":   { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
-  "gentle-ai-explore":   { "model": "nan/mimo-v2.6-flash",             "thinking": "medium" },
-  "gentle-ai-worker":    { "model": "nan/glm5.3-flash",                "thinking": "medium" },
-  "gentle-ai-verify":    { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
-  "jd-judge-a":          { "model": "claude-bridge/claude-opus-5-5",   "thinking": "medium" },
-  "jd-judge-b":          { "model": "nan/deepseek-v4-flash",           "thinking": "high" },
-  "jd-fix-agent":        { "model": "nan/glm5.3-flash",                "thinking": "high" }
+  "orchestrator":         { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "roblox-art-director":  { "model": "antigravity/gemini-4-hydrogen", "thinking": "high" },
+  "roblox-asset-artist":  { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "roblox-builder":       { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "roblox-critic":        { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "roblox-guardian":      { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" },
+  "claude-sonnet-5-5":    { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "gentle-ai-explore":    { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "gentle-ai-worker":     { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "gentle-ai-verify":     { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "jd-judge-a":           { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" },
+  "jd-judge-b":           { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "high" },
+  "jd-fix-agent":         { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "high" },
+  "review-risk":          { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" },
+  "review-reliability":   { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "review-readability":   { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "review-resilience":    { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "review-refuter":       { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" },
+  "review-validator":     { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" }
 }
 ```
 
-Keep your existing `review-*`, `deepseek-v4-flash-medium` and `glm-5.3-flash-medium` entries as they are.
+The `deepseek-v4-flash-medium` and `glm-5.3-flash-medium` named presets remain in the live file but no roblox role uses them.
 
 The pinned writer for large or shared-file edits is the existing agent `claude-sonnet-5-5`. The skill routes those edits to it by name.
 
@@ -35,14 +41,13 @@ The pinned writer for large or shared-file edits is the existing agent `claude-s
 
 ```json
 {
-  "*":                   [ { "model": "nan/deepseek-v4-flash", "thinking": "high" }, { "model": "nan/glm5.3" } ],
-  "orchestrator":        [ { "model": "antigravity/gemini-4-hydrogen", "thinking": "high" }, { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ],
-  "roblox-asset-artist": [ { "model": "antigravity/gemini-4-hydrogen", "thinking": "high" }, { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ],
-  "roblox-critic":       [ { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ],
-  "roblox-guardian":     [ { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "high" } ],
-  "roblox-art-director": [ { "model": "antigravity/gemini-3.8-flash", "thinking": "high" } ],
-  "roblox-builder":      [ { "model": "nan/deepseek-v4-flash", "thinking": "medium" }, { "model": "nan/glm5.3" } ],
-  "claude-sonnet-5-5":   [ { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" }, { "model": "antigravity/gemini-4-hydrogen", "thinking": "high" } ]
+  "*":                    [ { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" }, { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ],
+  "orchestrator":         [ { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ],
+  "roblox-art-director":  [ { "model": "antigravity/gemini-3.8-flash", "thinking": "high" }, { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" } ],
+  "roblox-builder":       [ { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ],
+  "roblox-critic":        [ { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ],
+  "roblox-guardian":      [ { "model": "claude-bridge/claude-sonnet-5-5", "thinking": "medium" } ],
+  "roblox-asset-artist":  [ { "model": "claude-bridge/claude-opus-5-5", "thinking": "medium" } ]
 }
 ```
 
@@ -56,8 +61,9 @@ The pinned writer for large or shared-file edits is the existing agent `claude-s
 
 ## Why each change
 
-- **Operator and asset artist fall back to Gemini, not nan.** Both run Studio and judge captures, so they need vision and reliable tool use. In the test run a flash model returned "completed" with no edit.
+- **Operator and asset artist fall back to Opus.** Both run Studio and judge captures, so they need vision and reliable tool use. In the test run a flash model returned "completed" with no edit.
 - **The critic has no Gemini fallback.** The art director is Gemini, and a critic of the same family would judge its own art. If Claude is out, the skill pauses visual judging and uses owner captures instead.
 - **The guardian never degrades to a flash model.** If both Claude models are out, the skill pauses guarded work (data, purchases, the validation layer) and the rest of the slice continues.
-- **The `*` fallback no longer starts with the Claude bridge.** That is the provider whose quota ran out mid-session.
-- **The pinned writer falls back to Opus, then Gemini,** so large edits never land on a flash model.
+- **The `*` fallback is Sonnet then Opus.** With nan unavailable, a Claude-bridge outage pauses the line; the human decides whether to wait.
+- **Judge B is Sonnet (high), judge A Opus:** same family this month, so Judgment Day loses family diversity; say so in the verdict.
+- **If the art director falls back to Claude, the critic is the same family:** judge art from owner captures and say so in the report.
