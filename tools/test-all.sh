@@ -11,7 +11,7 @@ trivial() { d="$(mktemp -d)"; sed 's/growth = 1.15/growth = 1.02/g; s/baseCost =
 run "economy sim (trivial economy must fail)" trivial
 B=/Applications/Blender.app/Contents/MacOS/Blender
 if [ -x "$B" ]; then
-	blender() { o="$(mktemp -d)"; "$B" -b --python global/skills/roblox-gentle-pipeline/templates/blender/make_prop.py -- --name T --size 4 3 4 --max-tris 300 --out "$o" >/dev/null 2>&1 && "$B" -b --python global/skills/roblox-gentle-pipeline/templates/blender/verify_fbx.py -- "$o/T.fbx" "$o/T.report.json" >/dev/null 2>&1; r=$?; rm -rf "$o"; return $r; }
+	blender() { o="$(mktemp -d)"; "$B" -b --python global/skills/roblox-fastfood/templates/blender/make_prop.py -- --name T --size 4 3 4 --max-tris 300 --out "$o" >/dev/null 2>&1 && "$B" -b --python global/skills/roblox-fastfood/templates/blender/verify_fbx.py -- "$o/T.fbx" "$o/T.report.json" >/dev/null 2>&1; r=$?; rm -rf "$o"; return $r; }
 	run "blender prop + verify" blender
 else
 	echo "blender prop + verify ... skipped (Blender not installed)"

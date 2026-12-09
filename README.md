@@ -1,6 +1,6 @@
 # roblox-workflow
 
-Gentle Shell workflow for building Roblox games: the `roblox-gentle-pipeline` skill, the five `roblox-*` agents, the game bootstrap command and the model-profile notes.
+Gentle Shell workflow for building Roblox games: the `roblox-fastfood` line (6 time-boxed stations) with the `roblox-manifesto` criteria, the five `roblox-*` agents, the game bootstrap command and the model-profile notes.
 
 Each game is its own repo, created from the [roblox-starter](https://github.com/estebanhirzfeld/roblox-starter) template. This repo holds only the workflow, not game code.
 
@@ -12,7 +12,7 @@ sh tools/install-global.sh
 
 It runs `tools/check-global.sh` first, copies everything it is about to replace to `~/.gentle-shell/agent/.roblox-workflow-bak-<time>/`, then installs:
 
-- skills (whole folders) to `~/.agents/skills/`: `roblox-gentle-pipeline` (with `references/` design lenses and `templates/blender/`), `roblox-economy-monetization` (with the Lune economy sim) and `roblox-trends` (collectors, reports and tests)
+- skills (whole folders) to `~/.agents/skills/`: `roblox-fastfood` (with design lenses, the contract template, `templates/blender/` and the archived 15-stage pipeline), `roblox-manifesto` (design criteria), `roblox-economy-monetization` (with the Lune economy sim) and `roblox-trends` (collectors, reports and tests)
 - `global/agents/roblox-*.md` to `~/.gentle-shell/agent/agents/`
 - `tools/new-game.sh` to `~/.local/bin/roblox-new-game`
 
@@ -30,13 +30,14 @@ roblox-new-game my-game --public
 roblox-new-game my-game --dry-run  # show what would happen
 ```
 
-Then open Gentle Shell in `~/Desktop/my-game` and continue from stage 0.
+Then open Gentle Shell in `~/Desktop/my-game` and continue from station 0 (Order).
 
 ## Contents
 
 | Path | What |
 |---|---|
-| `global/skills/roblox-gentle-pipeline/SKILL.md` | Stages 0-14, roles, gates 1-8, cross-cutting rules |
+| `global/skills/roblox-fastfood/SKILL.md` | Fastfood line: stations 0-5, rules R1-R7, blocking gates, evidence layout |
+| `global/skills/roblox-manifesto/SKILL.md` | Design criteria condensed from the manifestos (pillars, polish, CTR, plugin kit) |
 | `global/agents/roblox-*.md` | art director, asset artist, builder, critic, guardian |
 | `tools/check-global.sh` | Fails on game-specific content or pinned models |
 | `tools/install-global.sh` | Installs the skills, the agents and `roblox-new-game`, with a backup |

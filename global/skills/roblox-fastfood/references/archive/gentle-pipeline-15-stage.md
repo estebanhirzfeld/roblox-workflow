@@ -1,7 +1,5 @@
----
-name: roblox-gentle-pipeline
-description: Trigger: building any Roblox game with Gentle Shell's "roblox" profile or the roblox-art-director, roblox-builder, roblox-critic, roblox-guardian, roblox-asset-artist agents. Runs the 15-stage (0-14) slice-by-slice pipeline - environment/slice 0, contracts, art bible, graybox, guarded modules, build, assets, target look, look, juice, playtest, 8-gate judge, fix, policy, deliver - with an explicit Studio operator and lease.
----
+> Archived: the former 15-stage roblox-gentle-pipeline, kept only as a graduation reference for games that prove traction. Not a skill, no trigger.
+
 
 # Roblox Pipeline (Gentle Shell `roblox` profile)
 

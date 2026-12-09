@@ -8,12 +8,17 @@ SKILLS="$HOME/.agents/skills"
 AGENT_DIR="$HOME/.gentle-shell/agent/agents"
 BAK="$HOME/.gentle-shell/agent/.roblox-workflow-bak-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BAK/skills" "$BAK/agents" "$SKILLS" "$AGENT_DIR" "$HOME/.local/bin"
-for s in roblox-gentle-pipeline roblox-economy-monetization roblox-trends; do
+for s in roblox-fastfood roblox-manifesto roblox-economy-monetization roblox-trends; do
 	[ -d "$SKILLS/$s" ] && cp -R "$SKILLS/$s" "$BAK/skills/$s"
 	rm -rf "$SKILLS/$s"
 	cp -R "global/skills/$s" "$SKILLS/$s"
 	find "$SKILLS/$s" -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
 done
+# retired skill: back it up, then remove it (superseded by roblox-fastfood)
+if [ -d "$SKILLS/roblox-gentle-pipeline" ]; then
+	cp -R "$SKILLS/roblox-gentle-pipeline" "$BAK/skills/roblox-gentle-pipeline"
+	rm -rf "$SKILLS/roblox-gentle-pipeline"
+fi
 for a in global/agents/roblox-*.md; do
 	[ -f "$AGENT_DIR/$(basename "$a")" ] && cp "$AGENT_DIR/$(basename "$a")" "$BAK/agents/"
 	cp "$a" "$AGENT_DIR/"
@@ -21,6 +26,6 @@ done
 [ -f "$HOME/.local/bin/roblox-new-game" ] && cp "$HOME/.local/bin/roblox-new-game" "$BAK/roblox-new-game"
 cp tools/new-game.sh "$HOME/.local/bin/roblox-new-game"
 chmod +x "$HOME/.local/bin/roblox-new-game"
-echo "installed skills: roblox-gentle-pipeline roblox-economy-monetization roblox-trends"
+echo "installed skills: roblox-fastfood roblox-manifesto roblox-economy-monetization roblox-trends"
 echo "installed agents: $(ls global/agents/roblox-*.md | wc -l | tr -d ' ') roblox-*.md; command: roblox-new-game"
 echo "previous copies backed up in $BAK"

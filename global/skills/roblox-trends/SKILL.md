@@ -5,7 +5,7 @@ description: Trigger: what is trending in Roblox, which games or genres work, fi
 
 # Roblox trends (collect deterministically, think with the model)
 
-Split of work: **scripts collect and compute** (no model, same input gives the same output, files on disk); **you read the report and reason** (patterns, gaps, ideas). Never invent numbers: every figure you cite comes from a report or snapshot file, with its snapshot time. Pairs with `roblox-game-ideas`, `roblox-genre-patterns`, `roblox-economy-monetization` and `roblox-gentle-pipeline` stage 1.
+Split of work: **scripts collect and compute** (no model, same input gives the same output, files on disk); **you read the report and reason** (patterns, gaps, ideas). Never invent numbers: every figure you cite comes from a report or snapshot file, with its snapshot time. Pairs with `roblox-economy-monetization` and `roblox-fastfood` station 0 (Order).
 
 ## Where data lives
 `~/.local/share/roblox-trends/` (override with `--out`). Roblox API snapshots: `<out>/<date>/<time>.json`; other sources: `<out>/<source>/<date>/<time>.json`. Scripts are in this skill's `scripts/` (installed at `~/.agents/skills/roblox-trends/scripts/`). Run them with `python3 -I`.
