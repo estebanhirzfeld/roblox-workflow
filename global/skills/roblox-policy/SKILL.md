@@ -5,7 +5,7 @@ description: "Trigger: Roblox platform policy and compliance check: paid random 
 
 # Roblox policy
 
-Platform rules only: what Roblox requires or enforces. Game taste (monetization stance, pacing) lives in `roblox-economy-monetization`; do not restate it here.
+Platform rules only: what Roblox requires or enforces. Game taste (monetization stance, pacing) lives in `roblox-economy`; do not restate it here.
 
 Serves fastfood: station 0 (declare monetization/chat/audio surfaces in the contract), station 1 (build the filter and PolicyService gates), station 3 gate **R5 g** (guardian `policy` = `clear`), station 4 (maturity questionnaire before publish). Companions: `roblox-data` (purchase grants), `roblox-networking` (rate limits on text remotes).
 
@@ -18,7 +18,7 @@ Policies change. Every rule below carries a source in `## Sources`; if a task to
 
 | Surface | Rule | Level |
 |---|---|---|
-| Paid random item (any outcome bought with Robux, directly or via Robux-bought currency, incl. luck boosts, pity, enhancement and combination items; bundles containing one) | Exact numeric odds per outcome, shown before purchase, percentages sum to 100%; a lone (i) icon is not enough; boosts explained numerically and odds updated while active; one-time outcomes update remaining odds per user. Details: `roblox-economy-monetization` Platform rules | B |
+| Paid random item (any outcome bought with Robux, directly or via Robux-bought currency, incl. luck boosts, pity, enhancement and combination items; bundles containing one) | Exact numeric odds per outcome, shown before purchase, percentages sum to 100%; a lone (i) icon is not enough; boosts explained numerically and odds updated while active; one-time outcomes update remaining odds per user. Details: `roblox-economy` Platform rules | B |
 | Paid random item | Every possible outcome must give some benefit (no outcome where the player just loses the payment) | B |
 | Paid random item | `PolicyService:GetPolicyInfoForPlayerAsync`: when `ArePaidRandomItemsRestricted` is true apply one treatment (unpaid earnable path, disclosed fixed order, direct priced purchase, hide, block with message, move player away) | B |
 | Trading of paid items | Gate with `IsPaidItemTradingAllowed` | B |

@@ -1,11 +1,11 @@
 ---
-name: roblox-economy-monetization
+name: roblox-economy
 description: Trigger: designing a Roblox game economy, progression curve, rewards, pain points, game passes, developer products, shop or paid random items (gacha, loot boxes, spin wheels), or balancing a tycoon/simulator. Fair, policy-safe monetization design plus a deterministic economy simulation to run before building.
 ---
 
 # Roblox economy and monetization (design first, simulate before building)
 
-Pairs with `roblox-fastfood` (stations 0, 1 and 3), `~/.agents/skills/roblox-fastfood/references/design-lenses.md` lens 7, and the guardian `policy` mode. The human decides the stance, what is sold and its price; this skill proposes and tests.
+Pairs with `roblox-fastfood` (stations 0, 1 and 3), the design lenses of `roblox-fastfood` (lens 7), and the guardian `policy` mode. The human decides the stance, what is sold and its price; this skill proposes and tests.
 
 ## Principle and stance
 Revenue comes from players who enjoy the loop and want it smoother, faster, more expressive or more competitive. The **human chooses a stance per game** and records it in `docs/contracts.md` (`monetization stance: fair | aggressive`). Ask once at fastfood station 0 (Order) if it is missing; never infer it.

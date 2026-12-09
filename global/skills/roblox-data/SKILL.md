@@ -5,7 +5,7 @@ description: "Trigger: Roblox player data and purchases: DataStoreService, Updat
 
 # Roblox data and purchases
 
-Guardian-owned. Per fastfood R3, data and purchase code needs guardian `sign` on the exact commit after a fresh green `lune run tests` + `bash tools/check.sh`. Serves station 1 (guardian `write`) and station 3 gate **R5 e** (persistence + rejoin Verified, else report "Assumed"). Offer prices/odds/stance: `roblox-economy-monetization`; paid random rules: `roblox-policy`; validation of the remotes that trigger saves/purchases: `roblox-networking`.
+Guardian-owned. Per fastfood R3, data and purchase code needs guardian `sign` on the exact commit after a fresh green `lune run tests` + `bash tools/check.sh`. Serves station 1 (guardian `write`) and station 3 gate **R5 e** (persistence + rejoin Verified, else report "Assumed"). Offer prices/odds/stance: `roblox-economy`; paid random rules: `roblox-policy`; validation of the remotes that trigger saves/purchases: `roblox-networking`.
 
 ## Prerequisites (do first)
 - DataStore calls fail in an unpublished place and in Studio without API access. Publish a PRIVATE test place, enable File > Experience Settings > Security > "Enable Studio Access to API Services", and create placeholder products at station 0/1.

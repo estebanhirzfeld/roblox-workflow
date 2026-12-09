@@ -25,6 +25,7 @@ Serves fastfood station 1 (blockout of the slice, builders on disjoint surfaces)
 - Texture size: up to 4096 px; guideline 256 px per 2x2x2 studs, 512 for 10x10, 1024 for 20x20 [10].
 
 ## Lighting and effects (station 2, one batch at a time)
+- Starting presets (uncalibrated, capture-verified before writing to `art/style.json`): `references/lighting-presets.md` (Cartoon pop for bright primitive-built maps).
 - `Lighting.LightingStyle`: `Realistic` (advanced lighting) or `Soft` (flat, retro look); `ShadowSoftness` applies only to `Soft`. Judge in the style you ship [11].
 - `Atmosphere` (Density/Offset/Haze/Glare), `Sky`, post effects (`BloomEffect`, `ColorCorrectionEffect`, ...) [11][12]. Capture before/after in Play; values stay "uncalibrated" until a capture verifies them. Edit-mode captures prove nothing about look.
 - Local lights: few with `Shadows = true`.
@@ -41,7 +42,7 @@ Spawn faces the first objective; first action reachable in 10-30 s; readable sil
 - `assets/manifest.json` is the persistence record (schema: [references/asset-manifest.md](references/asset-manifest.md)). Every accepted mesh/texture/audio gets an entry with `status` (draft | moderation | published | rejected).
 - Runtime creation of an uploaded mesh: `InsertService:CreateMeshPartAsync(meshId, collisionFidelity, renderFidelity)` (or `AssetService:CreateMeshPartAsync`) once at server start into cached templates, then clone [16]. Exporting `.rbxm` is a backup only (observed to lose MeshId in the archived pipeline; unverified in docs).
 - Mesh limit: <= 20,000 triangles per mesh [17]; CSG inputs must be closed (every edge shared by exactly two triangles) [2]. Import through the Studio Importer (.fbx/.gltf/.obj) [18].
-- Controlled props (exact size, tri budget): `templates/blender/make_prop.py`; import scale stays `assumed` until a calibration cube is measured in Studio (fastfood "Building style").
+- Controlled props (exact size, tri budget): the Blender prop template in `roblox-fastfood` (`make_prop.py`); import scale stays `assumed` until a calibration cube is measured in Studio (fastfood "Building style").
 - Audio and store assets: prefer Roblox-owned/Creator Store free-to-use; record creator + id; guardian `policy` before use; human listens once. Audio import: single track mp3/ogg/wav/flac, < 20 MB, < 7 min, <= 48 kHz [19].
 - Studio is single-driver (R2): the asset artist works in Studio only by explicit hand-off and returns `studio_state`.
 

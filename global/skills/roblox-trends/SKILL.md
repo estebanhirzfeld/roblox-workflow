@@ -5,7 +5,7 @@ description: Trigger: what is trending in Roblox, which games or genres work, fi
 
 # Roblox trends (collect deterministically, think with the model)
 
-Split of work: **scripts collect and compute** (no model, same input gives the same output, files on disk); **you read the report and reason** (patterns, gaps, ideas). Never invent numbers: every figure you cite comes from a report or snapshot file, with its snapshot time. Pairs with `roblox-economy-monetization` and `roblox-fastfood` station 0 (Order).
+Split of work: **scripts collect and compute** (no model, same input gives the same output, files on disk); **you read the report and reason** (patterns, gaps, ideas). Never invent numbers: every figure you cite comes from a report or snapshot file, with its snapshot time. Pairs with `roblox-economy` and `roblox-fastfood` station 0 (Order).
 
 ## Where data lives
 `~/.local/share/roblox-trends/` (override with `--out`). Roblox API snapshots: `<out>/<date>/<time>.json`; other sources: `<out>/<source>/<date>/<time>.json`. Scripts are in this skill's `scripts/` (installed at `~/.agents/skills/roblox-trends/scripts/`). Run them with `python3 -I`.
@@ -31,7 +31,7 @@ Works: Roblox Explore API, DevForum, Rolimons. Not collected: **Google Trends** 
 2. Read `report.py` output. Separate **level** (who is big) from **momentum** (who is growing) and from **age** (who is new). Big and old games are the competition and the benchmark; new, liked and growing games are the signal.
 3. Look for **patterns**, not single games: shared loop, genre share, session length hints (max players, favorites per 1k visits), update cadence (`daysSinceUpdate`), like ratio vs votes (few votes make the ratio unreliable; say so).
 4. Cross-check with a second source (Rolimons count, DevForum platform changes) before claiming a trend. Mark single-source claims as such.
-5. Propose 3-5 ideas. For each: the loop in one sentence, the evidence (game, number, snapshot time), why a small team can build a slice in days, the monetization angle through `roblox-economy-monetization` (fair offers only), the first-minute hook, and the biggest risk. Say what you could not see (retention, revenue, and who actually plays are NOT in this data).
+5. Propose 3-5 ideas. For each: the loop in one sentence, the evidence (game, number, snapshot time), why a small team can build a slice in days, the monetization angle through `roblox-economy` (fair offers only), the first-minute hook, and the biggest risk. Say what you could not see (retention, revenue, and who actually plays are NOT in this data).
 
 ## Limits to state every time
 Concurrent players, votes, visits and favorites are visible; **revenue, retention, session length and player age are not**. Sponsored slots can sit in rankings (`isSponsored`). Genre labels from Roblox are coarse (many top games are `All`). Rankings are per day, device and country (collected: computer, all countries). A like ratio over few votes is noise.

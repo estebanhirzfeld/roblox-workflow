@@ -7,7 +7,7 @@ description: "Trigger: run or plan a Roblox game with the fastfood line (6 time-
 
 Fast, polished, multi-agent. Ship a playable slice per station; "done beats perfect" everywhere EXCEPT player data, purchases and remote/input validation. Genre-neutral: game facts live in the game repo (`docs/contracts.md`), never here.
 
-Load: `roblox-manifesto` (stations 0, 2, 4 and the critic), `roblox-trends` (0), `roblox-economy-monetization` (0, 1), `roblox-polish` (2), `roblox-launch` (1 for AnalyticsService instrumentation, 4, 5) when they exist (until roblox-launch exists, station 1 instruments the station-5 events by hand with `AnalyticsService` funnel/custom events listed in the contract); `references/design-lenses.md` frames the fun verdict.
+Load: `roblox-manifesto` (stations 0, 2, 4 and the critic), `roblox-trends` (0), `roblox-economy` (0, 1), `roblox-polish` (2), `roblox-launch` (1 for AnalyticsService instrumentation, 4, 5) when they exist (until roblox-launch exists, station 1 instruments the station-5 events by hand with `AnalyticsService` funnel/custom events listed in the contract); `references/design-lenses.md` frames the fun verdict.
 
 ## The line
 
@@ -50,10 +50,10 @@ Data source: Creator Hub analytics plus the `AnalyticsService` events from stati
 - **R5** Blocking gates at station 3; an unverified blocking gate blocks pass (each is `pass | fail | unverified`):
   - a. console clean (no errors, no repeating warnings)
   - b. loop played by the human
-  - c. phone HUD readable in 2 aspect ratios (Device Emulator, one tall, one wide)
+  - c. phone HUD readable in 2 aspect ratios (Device Simulator, one tall, one wide)
   - d. first minute clear (goal in 10 s, first feedback fast)
   - e. data persistence + rejoin Verified (else "Assumed") whenever the game saves anything, streaks/daily rewards included
-  - f. 2-3 client test (`Test > Clients and Servers`) whenever >1 player per server
+  - f. 2-3 client test (`Test > Server & Clients`) whenever >1 player per server
   - g. guardian `policy` clear + every remote/Touched/ProximityPrompt/ClickDetector reward handler validated server-side (distance, rate, state), for every game; includes atomic reset: state never reopens before yielding rebuilds/spawns finish
 - **R6** Evidence on disk, written by the operator: `artifacts/<slice>/` with `console.txt`, `stats.json`, timed captures (t=2/10/30 s) per camera, the 2 phone captures, one labelled contact sheet. Gates are judged only from these files and the human's own report, never from worker prose. Edit mode proves nothing about look/build: capture in Play. Codemode has no timers: space captures with `bash sleep` between calls. Reject magenta/blank/partial frames and retry.
 - **R7** Worker safety: parallel builders only on disjoint `## Allowed edit surfaces` declared in the contract; one writer per path. After EVERY worker run `git status --porcelain`, `git diff --stat` and the project check; an empty or out-of-surface diff is rejected even if the worker says completed. A flash-model failure escalates that task to the pinned writer. Shared/large files (>~200 lines) and guarded call sites go to the pinned writer; also the default when unsure. Side threads are read-only on the repo.

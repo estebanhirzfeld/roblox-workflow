@@ -12,7 +12,7 @@ for f in global/skills/*/SKILL.md global/agents/*.md; do
 done
 for skill in global/skills/*/; do
 	for ref in $(grep -oE '(templates|references|scripts)/[A-Za-z0-9_./-]+\.(py|luau|md)' "$skill/SKILL.md" | sort -u); do
-		[ -e "$skill/$ref" ] || [ -e "global/skills/roblox-fastfood/$ref" ] || { echo "FAIL: $skill/SKILL.md mentions $ref which does not exist"; exit 1; }
+		[ -e "$skill/$ref" ] || { echo "FAIL: $skill/SKILL.md mentions $ref which does not exist"; exit 1; }
 	done
 done
 echo GLOBAL_OK
